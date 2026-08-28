@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<h:head>
+
+    <title>Usuários</title>
+
+    <ui:include src="/templates/favicon.xhtml"/>
+
+    <style>
+
+        .page-container {
+            padding: 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .creation-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .creation-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .creation-field:not(:first-child) {
+            margin-top: 8px;
+        }
+
+        .creation-button {
+            margin-top: 12px;
+            align-self: flex-end;
+        }
+
+    </style>
+
+</h:head>
+
+<h:body>
+
+    <ui:include src="/templates/menu.xhtml"/>
+    <ui:include src="/templates/mensagens.xhtml"/>
+
+    <div class="usuarios-container">
+
+        <h:form id="form">
+
+            <div class="page-container">
+
+                <div class="page-header">
+
+                    <p:commandButton
+                            value="Adicionar usuário"
+                            icon="pi pi-plus"
+                            action="#{usuarioController.abrirUsuarioDialog}"
+                            update="usuarioDialog"
+                            oncomplete="PF('usuarioDialog').show();"/>
+
+                </div>
+
+                <p:dataTable
+                        id="tabelaUsuarios"
+                        widgetVar="tabelaUsuarios"
+                        value="#{usuarioController.usuarios}"
+                        var="usuario"
+
+                        lazy="true"
+
+                        paginator="true"
+                        paginatorPosition="bottom"
+
+                        rows="10"
+                        rowsPerPageTemplate="10,20,50"
+
+                        filterDelay="300"
+                        filterEvent="keyup"
+
+                        sortMode="single"
+
+                        emptyMessage="Nenhum usuário encontrado."
+
+                        stripedRows="true"
+                        showGridlines="true">
+
+
+                    <p:column
+                            headerText="ID"
+                            sortBy="#{usuario.id}">
+
+                        <h:outputText
+                                value="#{usuario.id}"/>
+
+                    </p:column>
+
+
+                    <p:column
+                            field="email"
+                            headerText="E-mail"
+                            filterBy="#{usuario.email}"
+                            filterMatchMode="contains"
+                            sortBy="#{usuario.email}">
+
+                        <h:outputText
+                                value="#{usuario.email}"/>
+
+                    </p:column>
+
+
+                    <p:column
+                            field="tipo"
+                            headerText="Tipo"
+                            filterBy="#{usuario.tipo}"
+                            filterMatchMode="equals"
+                            sortBy="#{usuario.tipo}">
+
+                        <f:facet name="filter">
+
+                            <p:selectOneMenu
+                                    onchange="PF('tabelaUsuarios').filter()"
+                                    style="width: 100%;">
+
+                                <f:selectItem
+                                        itemLabel="Todos"
+                                        itemValue="#{null}"
+                                        noSelectionOption="true"/>
+
+                                <f:selectItems
+                                        value="#{usuarioController.tiposUsuario}"
+                                        var="tipo"
+                                        itemLabel="#{tipo}"
+                                        itemValue="#{tipo}"/>
+
+                            </p:selectOneMenu>
+
+                        </f:facet>
+
+                        <h:outputText
+                                value="#{usuario.tipo}"/>
+
+                    </p:column>
+
+                    <p:column
+                            headerText="Ações"
+                            style="width: 150px; text-align: center;">
+
+                        <p:commandButton
+                                icon="pi pi-pencil"
+                                title="Editar usuário"
+                                rendered="#{usuario.tipo != 'ADMIN'}"
+                                action="#{usuarioController.abrirUsuarioDialog(usuario)}"
+                                update="usuarioDialog"
+                                oncomplete="PF('usuarioDialog').show();"/>
+
+                        <p:commandButton
+                                icon="pi pi-trash"
+                                title="Excluir usuário"
+                                rendered="#{usuario.tipo != 'ADMIN'}"
+                                action="#{usuarioController.excluirUsuario(usuario.id)}"
+                                update=":form:tabelaUsuarios :growl"
+                                styleClass="ui-button-danger"/>
+
+                        <p:commandButton
+                                icon="pi pi-unlock"
+                                title="Desbloquear usuário"
+                                action="#{usuarioController.desbloquearUsuario(usuario.email)}"
+                                update=":form:tabelaUsuarios :growl"/>
+
+                    </p:column>
+
+                </p:dataTable>
+
+            </div>
+
+        </h:form>
+
+        <p:dialog
+                id="usuarioDialog"
+                widgetVar="usuarioDialog"
+                header="#{usuarioController.dialogHeader}"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="usuarioForm">
+
+                <div class="creation-content">
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="email"
+                                value="Informe o e-mail"/>
+
+                        <p:inputText
+                                id="email"
+                                value="#{usuarioController.email}"
+                                type="email"
+                                required="true"
+                                requiredMessage="Informe o e-mail."
+                                style="width: 100%;"/>
+
+                    </div>
+
+
+                    <h:panelGroup
+                            rendered="#{usuarioController.dialogHeader == 'Adicionar usuário'}">
+
+                        <div class="creation-field">
+
+                            <p:outputLabel
+                                    for="senha"
+                                    value="Informe a senha"/>
+
+                            <p:password
+                                    id="senha"
+                                    value="#{usuarioController.senha}"
+                                    required="true"
+                                    requiredMessage="Informe a senha."
+                                    feedback="false"
+                                    style="width: 100%;"/>
+
+                        </div>
+
+                    </h:panelGroup>
+
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="tipo"
+                                value="Tipo de usuário"/>
+
+                        <p:selectOneMenu
+                                id="tipo"
+                                value="#{usuarioController.tipo}"
+                                required="true"
+                                requiredMessage="Selecione o tipo de usuário."
+                                style="width: 100%;">
+
+                            <f:selectItem
+                                    itemLabel="Selecione..."
+                                    itemValue="#{null}"
+                                    noSelectionOption="true"/>
+
+                            <f:selectItems
+                                    value="#{usuarioController.tiposUsuarioCriaveis}"
+                                    var="tipo"
+                                    itemLabel="#{tipo}"
+                                    itemValue="#{tipo}"/>
+
+                        </p:selectOneMenu>
+
+                    </div>
+
+
+                    <p:commandButton
+                            value="Adicionar usuário"
+                            icon="pi pi-plus"
+                            rendered="#{usuarioController.dialogHeader == 'Adicionar usuário'}"
+                            action="#{usuarioController.adicionarUsuario}"
+                            update=":usuarioDialog :form:tabelaUsuarios :growl"
+                            styleClass="creation-button"/>
+
+                    <p:commandButton
+                            value="Editar usuário"
+                            icon="pi pi-pencil"
+                            rendered="#{usuarioController.dialogHeader == 'Editar usuário'}"
+                            action="#{usuarioController.editarUsuario}"
+                            update=":usuarioDialog :form:tabelaUsuarios :growl"
+                            styleClass="creation-button"/>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
+    </div>
+
+</h:body>
+
+</html>

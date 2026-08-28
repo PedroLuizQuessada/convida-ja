@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<f:metadata>
+    <f:event
+            type="preRenderView"
+            listener="#{eventoController.init}"/>
+</f:metadata>
+
+<h:head>
+
+    <title>Eventos</title>
+
+    <ui:include src="/templates/favicon.xhtml"/>
+
+    <style>
+
+        .page-container {
+            padding: 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .creation-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .creation-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .creation-field:not(:first-child) {
+            margin-top: 8px;
+        }
+
+        .creation-button {
+            margin-top: 12px;
+            align-self: flex-end;
+        }
+
+    </style>
+
+</h:head>
+
+<h:body>
+
+    <ui:include src="/templates/menu.xhtml"/>
+    <ui:include src="/templates/mensagens.xhtml"/>
+
+    <div class="eventos-container">
+
+        <h:form id="form">
+
+            <div class="page-container">
+
+                <div class="page-header">
+
+                    <p:commandButton
+                            value="Adicionar evento"
+                            icon="pi pi-plus"
+                            action="#{eventoController.abrirEventoDialog}"
+                            update="eventoDialog"
+                            oncomplete="PF('eventoDialog').show();"/>
+
+                </div>
+
+                <p:dataTable
+                        id="tabelaEventos"
+                        widgetVar="tabelaEventos"
+                        value="#{eventoController.eventos}"
+                        var="evento"
+                        rendered="#{!eventoController.visualizacaoAgenda}"
+
+                        lazy="true"
+
+                        paginator="true"
+                        paginatorPosition="bottom"
+
+                        rows="10"
+                        rowsPerPageTemplate="10,20,50"
+
+                        filterDelay="300"
+                        filterEvent="keyup"
+
+                        sortMode="single"
+
+                        emptyMessage="Nenhum evento encontrado."
+
+                        stripedRows="true"
+                        showGridlines="true">
+
+
+                    <p:column
+                            headerText="ID"
+                            sortBy="#{evento.id}">
+
+                        <h:outputText
+                                value="#{evento.id}"/>
+
+                    </p:column>
+
+
+                    <p:column
+                            field="nome"
+                            headerText="Nome"
+                            filterBy="#{evento.nome}"
+                            filterMatchMode="contains"
+                            sortBy="#{evento.nome}">
+
+                        <h:outputText
+                                value="#{evento.nome}"/>
+
+                    </p:column>
+
+
+                    <p:column
+                            field="data"
+                            headerText="Data"
+                            sortBy="#{evento.data}">
+
+                        <f:facet name="filter">
+
+                            <p:datePicker
+                                    id="filtroData"
+                                    pattern="dd/MM/yyyy"
+                                    value="#{eventoController.dataFiltro}"
+                                    selectionMode="single"
+                                    onchange="PF('tabelaEventos').filter()"/>
+
+                        </f:facet>
+
+                        <h:outputText value="#{evento.dataFormatada}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                        </h:outputText>
+
+                    </p:column>
+
+
+                    <p:column
+                            field="endereco"
+                            headerText="Endereço"
+                            filterBy="#{evento.endereco}"
+                            filterMatchMode="contains"
+                            sortBy="#{evento.endereco}">
+
+                        <h:outputText
+                                value="#{evento.endereco}"/>
+
+                    </p:column>
+
+                    <p:column
+                            headerText="Ações"
+                            style="width: 150px; text-align: center;">
+
+                        <p:commandButton
+                                icon="pi pi-pencil"
+                                title="Editar evento"
+                                action="#{eventoController.abrirEventoDialog(evento)}"
+                                update="eventoDialog"
+                                oncomplete="PF('eventoDialog').show();"/>
+
+                        <p:commandButton
+                                icon="pi pi-trash"
+                                title="Excluir evento"
+                                action="#{eventoController.excluirEvento(evento.id)}"
+                                update=":form:tabelaEventos :growl"
+                                styleClass="ui-button-danger"/>
+
+                        <p:commandButton
+                                icon="pi pi-fw pi-user"
+                                title="Consultar convidados"
+                                action="#{eventoController.consultarConvidados(evento.id)}"/>
+
+                    </p:column>
+
+                </p:dataTable>
+
+
+                <p:schedule
+                        id="agenda"
+                        widgetVar="agenda"
+                        value="#{eventoController.agendaModel}"
+                        rendered="#{eventoController.visualizacaoAgenda}"
+                        initialView="dayGridMonth"
+                        locale="pt_BR"
+                        timeZone="America/Sao_Paulo"
+                        draggable="false"
+                        resizable="false"
+                        style="width: 100%">
+
+                    <p:ajax
+                            event="dateSelect"
+                            listener="#{eventoController.abrirEventoDialog}"
+                            update="eventoDialog"
+                            oncomplete="PF('eventoDialog').show();" />
+
+                    <p:ajax
+                            event="eventSelect"
+                            listener="#{eventoController.selecionarEvento}"
+                            update="eventoDialog"
+                            oncomplete="PF('eventoDialog').show();" />
+
+                </p:schedule>
+
+
+
+            </div>
+
+        </h:form>
+
+        <p:dialog
+                id="eventoDialog"
+                widgetVar="eventoDialog"
+                header="#{eventoController.dialogHeader}"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="eventoForm">
+
+                <div class="creation-content">
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="nome"
+                                value="Informe o nome"/>
+
+                        <p:inputText
+                                id="nome"
+                                value="#{eventoController.nome}"
+                                required="true"
+                                requiredMessage="Informe o nome."
+                                style="width: 100%;"/>
+
+                    </div>
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="data"
+                                value="Informe a data e hora"/>
+
+                        <p:datePicker
+                                id="data"
+                                value="#{eventoController.data}"
+                                pattern="dd/MM/yyyy HH:mm"
+                                showTime="true"
+                                hourFormat="24"
+                                required="true"
+                                requiredMessage="Informe a data e hora."
+                                style="width: 100%;"
+                                inputStyle="width: 100%;"/>
+
+                    </div>
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="endereco"
+                                value="Informe o endereço"/>
+
+                        <p:inputText
+                                id="endereco"
+                                value="#{eventoController.endereco}"
+                                required="true"
+                                requiredMessage="Informe o endereço."
+                                style="width: 100%;"/>
+
+                    </div>
+
+
+                    <p:commandButton
+                            value="Adicionar evento"
+                            icon="pi pi-plus"
+                            rendered="#{eventoController.dialogHeader == 'Adicionar evento'}"
+                            action="#{eventoController.adicionarEvento}"
+                            update=":eventoDialog :form:tabelaEventos :form:agenda :growl"
+                            styleClass="creation-button"/>
+
+                    <p:commandButton
+                            value="Editar evento"
+                            icon="pi pi-pencil"
+                            rendered="#{eventoController.dialogHeader == 'Editar evento'}"
+                            action="#{eventoController.editarEvento}"
+                            update=":eventoDialog :form:tabelaEventos :form:agenda :growl"
+                            styleClass="creation-button"/>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
+    </div>
+
+</h:body>
+
+</html>

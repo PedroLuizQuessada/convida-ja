@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<f:metadata>
+    <f:event
+            type="preRenderView"
+            listener="#{convidadoController.init}"/>
+</f:metadata>
+
+<h:head>
+
+    <title>Convidados</title>
+
+    <ui:include src="/templates/favicon.xhtml"/>
+
+    <style>
+
+        .page-container {
+            padding: 20px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .creation-content {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .creation-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .creation-field:not(:first-child) {
+            margin-top: 8px;
+        }
+
+        .creation-button {
+            margin-top: 12px;
+            align-self: flex-end;
+        }
+
+    </style>
+
+</h:head>
+
+<h:body>
+
+    <ui:include src="/templates/menu.xhtml"/>
+    <ui:include src="/templates/mensagens.xhtml"/>
+
+    <div class="convidados-container">
+
+        <h:form id="form">
+
+            <div class="page-container">
+
+                <h1 style="text-align: center;">
+                    #{convidadoController.eventoNome}
+                </h1>
+
+                <div class="page-header">
+
+                    <p:commandButton
+                            value="Adicionar convidado"
+                            icon="pi pi-plus"
+                            action="#{convidadoController.abrirConvidadoDialog}"
+                            update="convidadoDialog"
+                            oncomplete="PF('convidadoDialog').show();"/>
+
+                    <p:commandButton
+                            value="Baixar Excel"
+                            icon="pi pi-download"
+                            action="#{convidadoController.baixarArquivo}"
+                            ajax="false"
+                            style="margin-left: 5px;"/>
+
+                </div>
+
+                <p:dataTable
+                        id="tabelaConvidados"
+                        widgetVar="tabelaConvidados"
+                        value="#{convidadoController.convidados}"
+                        var="convidado"
+
+                        lazy="true"
+
+                        paginator="true"
+                        paginatorPosition="bottom"
+
+                        rows="10"
+                        rowsPerPageTemplate="10,20,50"
+
+                        filterDelay="300"
+                        filterEvent="keyup"
+
+                        sortMode="single"
+
+                        emptyMessage="Nenhum convidado encontrado."
+
+                        stripedRows="true"
+                        showGridlines="true">
+
+
+                    <p:column
+                            headerText="ID"
+                            sortBy="#{convidado.id}">
+
+                        <h:outputText
+                                value="#{convidado.id}"/>
+
+                    </p:column>
+
+
+                    <p:column
+                            field="nome"
+                            headerText="Nome"
+                            filterBy="#{convidado.nome}"
+                            filterMatchMode="contains"
+                            sortBy="#{convidado.nome}">
+
+                        <h:outputText
+                                value="#{convidado.nome}"/>
+
+                    </p:column>
+
+                    <p:column
+                            field="email"
+                            headerText="E-mail"
+                            filterBy="#{convidado.email}"
+                            filterMatchMode="contains"
+                            sortBy="#{convidado.email}">
+
+                        <h:outputText
+                                value="#{convidado.email}"/>
+
+                    </p:column>
+
+
+                    <p:column
+                            field="confirmado"
+                            headerText="Confirmado"
+                            filterBy="#{convidado.confirmado}"
+                            filterMatchMode="equals"
+                            sortBy="#{convidado.confirmado}">
+
+                        <f:facet name="filter">
+
+                            <p:selectOneMenu
+                                    onchange="PF('tabelaConvidados').filter()"
+                                    style="width: 100%;">
+
+                                <f:selectItem
+                                        itemLabel="Todos"
+                                        itemValue="#{null}"
+                                        noSelectionOption="true"/>
+
+                                <f:selectItem
+                                        itemLabel="Sim"
+                                        itemValue="#{true}"/>
+
+                                <f:selectItem
+                                        itemLabel="Não"
+                                        itemValue="#{false}"/>
+
+                            </p:selectOneMenu>
+
+                        </f:facet>
+
+                        <h:outputText
+                                value="#{convidado.confirmado eq true ? 'Sim' : 'Não'}"/>
+
+                    </p:column>
+
+
+                    <p:column
+                            field="dataResposta"
+                            headerText="Data resposta"
+                            sortBy="#{convidado.dataResposta}">
+
+                        <f:facet name="filter">
+
+                            <p:datePicker
+                                    id="filtroDataResposta"
+                                    pattern="dd/MM/yyyy"
+                                    value="#{convidadoController.dataRespostaFiltro}"
+                                    selectionMode="single"
+                                    onchange="PF('tabelaConvidados').filter()"/>
+
+                        </f:facet>
+
+                        <h:outputText value="#{convidado.dataFormatada}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                        </h:outputText>
+
+                    </p:column>
+
+
+                    <p:column
+                            headerText="Ações"
+                            style="width: 150px; text-align: center;">
+
+                        <p:commandButton
+                                icon="pi pi-pencil"
+                                title="Editar convidado"
+                                action="#{convidadoController.abrirConvidadoDialog(convidado)}"
+                                update="convidadoDialog"
+                                oncomplete="PF('convidadoDialog').show();"/>
+
+                        <p:commandButton
+                                icon="pi pi-trash"
+                                title="Remover convidado"
+                                action="#{convidadoController.abrirExcluirConvidadoDialog(convidado.id)}"
+                                update="removerConvidadoDialog"
+                                oncomplete="PF('removerConvidadoDialog').show();"
+                                styleClass="ui-button-danger"/>
+
+                    </p:column>
+
+                </p:dataTable>
+
+            </div>
+
+        </h:form>
+
+        <p:dialog
+                id="convidadoDialog"
+                widgetVar="convidadoDialog"
+                header="#{convidadoController.dialogHeader}"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="convidadoForm">
+
+                <div class="creation-content">
+
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="nome"
+                                value="Informe o nome"/>
+
+                        <p:inputText
+                                id="nome"
+                                value="#{convidadoController.nome}"
+                                required="true"
+                                requiredMessage="Informe o nome."
+                                style="width: 100%;"/>
+
+                    </div>
+
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="email"
+                                value="Informe o e-mail"/>
+
+                        <p:inputText
+                                id="email"
+                                value="#{convidadoController.email}"
+                                type="email"
+                                required="true"
+                                requiredMessage="Informe o e-mail."
+                                style="width: 100%;"/>
+
+                    </div>
+
+
+                    <h:panelGroup
+                            rendered="#{convidadoController.dialogHeader == 'Adicionar convidado'}">
+
+                        <div class="creation-field">
+
+                            <p:outputLabel
+                                    for="confirmado"
+                                    value="Confirmado"/>
+
+                            <p:selectBooleanCheckbox
+                                    id="confirmado"
+                                    value="#{convidadoController.confirmado}"/>
+
+                        </div>
+
+
+                        <div class="creation-field">
+
+                            <p:outputLabel
+                                    for="notificar"
+                                    value="Notificar"/>
+
+                            <p:selectBooleanCheckbox
+                                    id="notificar"
+                                    value="#{convidadoController.notificar}"/>
+
+                        </div>
+
+                    </h:panelGroup>
+
+
+                    <p:commandButton
+                            value="Adicionar convidado"
+                            icon="pi pi-plus"
+                            rendered="#{convidadoController.dialogHeader == 'Adicionar convidado'}"
+                            action="#{convidadoController.adicionarConvidado}"
+                            update=":convidadoDialog :form:tabelaConvidados :growl"
+                            styleClass="creation-button"/>
+
+                    <p:commandButton
+                            value="Editar convidado"
+                            icon="pi pi-pencil"
+                            rendered="#{convidadoController.dialogHeader == 'Editar convidado'}"
+                            action="#{convidadoController.editarConvidado}"
+                            update=":convidadoDialog :form:tabelaConvidados :growl"
+                            styleClass="creation-button"/>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
+
+        <p:dialog
+                id="removerConvidadoDialog"
+                widgetVar="removerConvidadoDialog"
+                header="Remover convidado"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="removerConvidadoForm">
+
+                <div class="creation-content">
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="notificarRemocao"
+                                value="Notificar"/>
+
+                        <p:selectBooleanCheckbox
+                                id="notificarRemocao"
+                                value="#{convidadoController.notificarRemocao}"/>
+
+                    </div>
+
+
+                    <p:commandButton
+                            value="Remover convidado"
+                            icon="pi pi-trash"
+                            action="#{convidadoController.excluirConvidado}"
+                            update=":removerConvidadoDialog :form:tabelaConvidados :growl"
+                            styleClass="creation-button"/>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
+
+
+    </div>
+
+</h:body>
+
+</html>

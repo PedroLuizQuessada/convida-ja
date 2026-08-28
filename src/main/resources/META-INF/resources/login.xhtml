@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<f:metadata>
+    <f:event
+            type="preRenderView"
+            listener="#{loginController.init}"/>
+</f:metadata>
+
+<h:head>
+
+    <title>Login</title>
+
+    <ui:include src="/templates/favicon.xhtml"/>
+
+    <style>
+
+        /* ============================================================
+           RESET
+           ============================================================ */
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        /* ============================================================
+           PÁGINA
+           ============================================================ */
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+        }
+
+
+        /* ============================================================
+           CONTAINER
+           ============================================================ */
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+
+        /* ============================================================
+           LOGO / TÍTULO
+           ============================================================ */
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login-brand h1 {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .login-brand p {
+            margin: 8px 0 0;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+
+        /* ============================================================
+           CARD
+           ============================================================ */
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 12px;
+
+            padding: 32px;
+
+            box-shadow:
+                    0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* ============================================================
+           CAMPOS
+           ============================================================ */
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            color: #374151;
+        }
+
+        .field input {
+            width: 100%;
+
+            height: 44px;
+
+            padding: 0 14px;
+
+            border: 1px solid #d1d5db;
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition:
+                    border-color 0.2s ease,
+                    box-shadow 0.2s ease;
+        }
+
+        .field input:focus {
+            border-color: #3b82f6;
+
+            box-shadow:
+                    0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+
+        /* ============================================================
+           BOTÃO LOGIN
+           ============================================================ */
+
+        .login-button {
+            width: 100%;
+
+            height: 44px;
+
+            border: none;
+            border-radius: 7px;
+
+            background: #3b82f6;
+            color: #ffffff;
+
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                    background 0.2s ease,
+                    transform 0.1s ease;
+        }
+
+        .login-button:hover {
+            background: #2563eb;
+        }
+
+        .login-button:active {
+            transform: translateY(1px);
+        }
+
+
+        /* ============================================================
+           ESQUECI A SENHA
+           ============================================================ */
+
+        .forgot-password {
+            margin-top: 16px;
+            text-align: center;
+        }
+
+
+        /* ============================================================
+           RECUPERAÇÃO DE SENHA
+           ============================================================ */
+
+        .recovery-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+
+
+        /* ============================================================
+           RESPONSIVO
+           ============================================================ */
+
+        @media (max-width: 480px) {
+
+            .login-container {
+                padding: 15px;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .login-brand h1 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</h:head>
+
+<h:body>
+
+
+    <ui:include src="/templates/mensagens.xhtml"/>
+
+
+    <div class="login-container">
+
+
+        <div class="login-brand">
+
+            <h1>Convida Já</h1>
+
+        </div>
+
+
+        <div class="login-card">
+
+            <form
+                    id="loginForm"
+                    method="post"
+                    action="#{request.contextPath}/login">
+
+
+                <div class="field">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Digite seu e-mail"
+                            required="required"
+                            autocomplete="username"/>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="password">
+                        Senha
+                    </label>
+
+                    <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Digite sua senha"
+                            required="required"
+                            autocomplete="current-password"/>
+
+                </div>
+
+
+                <button
+                        type="submit"
+                        class="login-button">
+
+                    Entrar
+
+                </button>
+
+            </form>
+
+            <h:form id="recuperarSenhaForm">
+
+                <div class="forgot-password">
+
+                    <p:commandButton
+                            value="Esqueci a minha senha"
+                            action="#{loginController.recuperarSenha}"
+                            process="@this"
+                            update=":recuperacaoSenhaForm :growl"
+                            oncomplete="PF('recuperacaoSenhaDialog').show();"/>
+
+                </div>
+
+            </h:form>
+
+        </div>
+
+
+        <p:dialog
+                id="recuperacaoSenhaDialog"
+                widgetVar="recuperacaoSenhaDialog"
+                header="Recuperação de senha"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="recuperacaoSenhaForm">
+
+                <div class="recovery-content">
+
+                    <p:outputLabel
+                            for="emailRecuperacao"
+                            value="Informe seu e-mail"/>
+
+                    <p:inputText
+                            id="emailRecuperacao"
+                            value="#{loginController.emailRecuperacao}"
+                            type="email"
+                            required="true"
+                            requiredMessage="Informe seu e-mail."/>
+
+                    <p:outputLabel
+                            for="novaSenha"
+                            value="Informe sua nova senha"/>
+
+                    <p:inputText
+                            id="novaSenha"
+                            value="#{loginController.novaSenha}"
+                            type="password"
+                            required="true"
+                            requiredMessage="Informe sua nova senha."/>
+
+                    <p:outputLabel
+                            for="novaSenhaConfirmacao"
+                            value="Confirme sua nova senha"/>
+
+                    <p:inputText
+                            id="novaSenhaConfirmacao"
+                            value="#{loginController.novaSenhaConfirmacao}"
+                            type="password"
+                            required="true"
+                            requiredMessage="Confirme sua nova senha."/>
+
+                    <p:commandButton
+                            value="Enviar código"
+                            action="#{loginController.enviarCodigo}"
+                            update=":codigoRecuperacaoSenhaForm :growl"/>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
+
+
+        <p:dialog
+                id="codigoRecuperacaoSenhaDialog"
+                widgetVar="codigoRecuperacaoSenhaDialog"
+                header="Informe o código recebido por e-mail para concluir a recuperação de senha"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="codigoRecuperacaoSenhaForm">
+
+                <div class="recovery-content">
+
+                    <p:outputLabel
+                            for="codigoRecuperacao"
+                            value="Informe o código"/>
+
+                    <p:inputText
+                            id="codigoRecuperacao"
+                            value="#{loginController.codigoRecuperacao}"
+                            type="text"
+                            required="true"
+                            requiredMessage="Informe o código."/>
+
+                    <p:commandButton
+                            value="Confirmar código"
+                            action="#{loginController.trocarSenha}"
+                            update=":growl"/>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
+    </div>
+
+</h:body>
+
+</html>

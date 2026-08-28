@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<f:metadata>
+    <f:event
+            type="preRenderView"
+            listener="#{conviteController.init}"/>
+</f:metadata>
+
+<h:head>
+
+    <title>Convite</title>
+
+    <ui:include src="/templates/favicon.xhtml"/>
+
+    <style>
+
+        /* ============================================================
+           RESET
+           ============================================================ */
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        /* ============================================================
+           PÁGINA
+           ============================================================ */
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+        }
+
+
+        /* ============================================================
+           CONTAINER
+           ============================================================ */
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+
+        /* ============================================================
+           LOGO / TÍTULO
+           ============================================================ */
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login-brand h1 {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .login-brand p {
+            margin: 8px 0 0;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+
+        /* ============================================================
+           CARD
+           ============================================================ */
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 12px;
+
+            padding: 32px;
+
+            box-shadow:
+                    0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* ============================================================
+           ESQUECI A SENHA
+           ============================================================ */
+
+        .forgot-password {
+            margin-top: 16px;
+            text-align: center;
+        }
+
+
+
+        /* ============================================================
+           RESPONSIVO
+           ============================================================ */
+
+        @media (max-width: 480px) {
+
+            .login-container {
+                padding: 15px;
+            }
+
+            .login-card {
+                padding: 25px 20px;
+            }
+
+            .login-brand h1 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</h:head>
+
+<h:body>
+
+
+    <ui:include src="/templates/mensagens.xhtml"/>
+
+
+    <div class="login-container">
+
+
+        <div class="login-brand">
+
+            <h1>
+                #{conviteController.header}
+            </h1>
+
+        </div>
+
+
+        <div class="login-card">
+
+            <h:form id="recuperarSenhaForm">
+
+                <div class="forgot-password">
+
+                    <p:commandButton
+                            value="Confirmar presença"
+                            action="#{conviteController.responderConvite(true)}"
+                            process="@this"
+                            update=":recuperarSenhaForm :growl"
+                            disabled="#{conviteController.confirmacaoDesabilitada}"/>
+
+                    <p:commandButton
+                            value="Rejeitar convite"
+                            action="#{conviteController.responderConvite(false)}"
+                            process="@this"
+                            update=":recuperarSenhaForm :growl"
+                            disabled="#{conviteController.confirmacaoDesabilitada}"
+                            styleClass="ui-button-danger"/>
+
+                </div>
+
+            </h:form>
+
+        </div>
+
+    </div>
+
+</h:body>
+
+</html>

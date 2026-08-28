@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<ui:composition>
+
+    <div class="card">
+
+        <p:menubar hideDelay="1000">
+
+            <p:submenu
+                    label="Eventos"
+                    icon="pi pi-fw pi-calendar">
+
+                <p:menuitem
+                        value="Tabela"
+                        url="#{request.contextPath}/eventos.xhtml"/>
+
+                <p:menuitem
+                        value="Agenda"
+                        url="#{request.contextPath}/eventos.xhtml?agenda"/>
+
+            </p:submenu>
+
+
+            <p:menuitem
+                    value="Usuários"
+                    icon="pi pi-fw pi-user"
+                    url="#{request.contextPath}/usuarios.xhtml"
+                    rendered="#{
+                        request.userPrincipal.authorities[0].authority == 'ADMIN'
+                        or request.userPrincipal.authorities[0].authority == 'GERENTE'
+                    }"/>
+
+
+            <p:divider layout="vertical"/>
+
+
+            <f:facet name="end">
+
+                <form
+                        method="post"
+                        action="#{request.contextPath}/logout">
+
+                    <button
+                            type="submit"
+                            class="ui-button ui-widget ui-state-default ui-corner-all ui-button-info">
+
+                        <span class="ui-button-text">
+                            Logout
+                        </span>
+
+                    </button>
+
+                </form>
+
+            </f:facet>
+
+        </p:menubar>
+
+    </div>
+
+
+</ui:composition>
+
+</html>
