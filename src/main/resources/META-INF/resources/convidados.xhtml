@@ -226,6 +226,12 @@
                                 oncomplete="PF('removerConvidadoDialog').show();"
                                 styleClass="ui-button-danger"/>
 
+                        <p:commandButton
+                                icon="pi pi-envelope"
+                                title="Notificar convidado"
+                                action="#{convidadoController.notificarConvidado(convidado)}"
+                                update=":growl"/>
+
                     </p:column>
 
                 </p:dataTable>

@@ -52,6 +52,10 @@ public class ConvidadoController {
     @Getter
     private String eventoNome;
 
+    private LocalDateTime eventoData;
+
+    private String eventoEndereco;
+
     @Setter
     @Getter
     private ConvidadoPageResponse convidadoPageResponse;
@@ -112,6 +116,8 @@ public class ConvidadoController {
                 this.eventoId = Long.parseLong(eventoId);
                 EventoResponse evento = convidadoController.getEvento(this.eventoId);
                 this.eventoNome = evento.nome();
+                this.eventoData = evento.data();
+                this.eventoEndereco = evento.endereco();
             }
             catch (NumberFormatException | NaoEncontradoException ex) {
                 String contextPath =
@@ -205,6 +211,35 @@ public class ConvidadoController {
     public void abrirExcluirConvidadoDialog(Long id) {
         this.id = id;
         this.notificarRemocao = null;
+    }
+
+    public void notificarConvidado(ConvidadoResponse convidado) {
+        FacesContext context =
+                FacesContext.getCurrentInstance();
+
+        try {
+            convidadoController.notificarConvidado(conviteUrl,
+                    new NotificarConvidadoRequest(convidado.id(), convidado.email(), eventoNome, eventoData, eventoEndereco));
+
+            context.addMessage(
+                    null,
+                    new FacesMessage(
+                            FacesMessage.SEVERITY_INFO,
+                            "Sucesso",
+                            "Convidado notificado com sucesso."
+                    )
+            );
+        }
+        catch (BadArgumentException e) {
+            context.addMessage(
+                    null,
+                    new FacesMessage(
+                            FacesMessage.SEVERITY_ERROR,
+                            "Erro",
+                            e.getMessage()
+                    )
+            );
+        }
     }
 
     public void adicionarConvidado() throws IOException {

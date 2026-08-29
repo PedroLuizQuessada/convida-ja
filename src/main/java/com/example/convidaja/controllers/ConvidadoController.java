@@ -78,6 +78,13 @@ public class ConvidadoController {
         useCase.executar(removerConvidadoRequest);
     }
 
+    public void notificarConvidado(String conviteUrl, NotificarConvidadoRequest notificarConvidadoRequest) {
+        NotificacaoGateway notificacaoGateway = new NotificacaoGateway(notificacaoDataSource);
+
+        NotificarConvidadoUseCase useCase = new NotificarConvidadoUseCase(conviteUrl, notificacaoGateway);
+        useCase.executar(notificarConvidadoRequest);
+    }
+
     public ArquivoDto gerarArquivoConvidados(Long eventoId) {
         ConvidadoGateway convidadoGateway = new ConvidadoGateway(convidadoDataSource);
         ArquivoConvidadosGateway arquivoConvidadosGateway = new ArquivoConvidadosGateway(arquivoConvidadosDataSource);

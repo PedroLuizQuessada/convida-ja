@@ -1,20 +1,16 @@
 package com.example.convidaja.usecases;
 
 import com.example.convidaja.dtos.requests.AdicionarConvidadoRequest;
+import com.example.convidaja.dtos.requests.NotificarConvidadoRequest;
 import com.example.convidaja.entidades.Convidado;
 import com.example.convidaja.entidades.Evento;
-import com.example.convidaja.entidades.Notificacao;
 import com.example.convidaja.exceptions.BadArgumentException;
 import com.example.convidaja.gateways.ConvidadoGateway;
 import com.example.convidaja.gateways.EventoGateway;
 import com.example.convidaja.gateways.NotificacaoGateway;
 import com.example.convidaja.mappers.ConvidadoMapper;
-import com.example.convidaja.mappers.NotificacaoMapper;
-import com.example.convidaja.utils.DataUtil;
 
 public class AdicionarConvidadoUseCase {
-    private static final String ASSUNTO_NOTIFICACAO = "Convite para %s.";
-    private static final String MENSAGEM_NOTIFICACAO = "Você foi convidado para %s que acontecerá em %s. O evento acontecerá em %s. Para responder ao convite, basta acessar %s. Favor não responder este e-mail.";
     private final String conviteUrl;
     private final ConvidadoGateway convidadoGateway;
     private final EventoGateway eventoGateway;
@@ -38,13 +34,8 @@ public class AdicionarConvidadoUseCase {
         Convidado convidadoSalvo = convidadoGateway.saveConvidado(ConvidadoMapper.toDto(convidado));
 
         if (adicionarConvidadoRequest.notificar()) {
-            String conviteUrlFormatado = String.format(conviteUrl, convidadoSalvo.getId(), convidadoSalvo.getEmail());
-            String assunto = String.format(ASSUNTO_NOTIFICACAO, evento.getNome());
-            String mensagem = String.format(MENSAGEM_NOTIFICACAO, evento.getNome(),
-                    DataUtil.getDataFormatada(evento.getData()), evento.getEndereco(), conviteUrlFormatado);
-
-            Notificacao notificacao = NotificacaoMapper.toEntidade(convidadoSalvo.getEmail(), assunto, mensagem);
-            notificacaoGateway.enviarNotificacao(NotificacaoMapper.toDto(notificacao));
+            NotificarConvidadoUseCase notificarConvidadoUseCase = new NotificarConvidadoUseCase(conviteUrl, notificacaoGateway);
+            notificarConvidadoUseCase.executar(new NotificarConvidadoRequest(convidadoSalvo.getId(), convidadoSalvo.getEmail(), evento.getNome(), evento.getData(), evento.getEndereco()));
         }
 
         return convidadoSalvo;
