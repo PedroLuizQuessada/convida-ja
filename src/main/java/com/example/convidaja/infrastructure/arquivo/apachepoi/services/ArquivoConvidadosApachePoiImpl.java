@@ -3,6 +3,7 @@ package com.example.convidaja.infrastructure.arquivo.apachepoi.services;
 import com.example.convidaja.datasources.ArquivoConvidadosDataSource;
 import com.example.convidaja.dtos.ConvidadoDto;
 import com.example.convidaja.exceptions.GeracaoArquivoException;
+import com.example.convidaja.utils.DataUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
@@ -42,7 +43,7 @@ public class ArquivoConvidadosApachePoiImpl implements ArquivoConvidadosDataSour
                 row.createCell(0).setCellValue(convidado.nome());
                 row.createCell(1).setCellValue(convidado.email());
                 row.createCell(2).setCellValue(convidado.confirmado() != null && convidado.confirmado() ? "Sim" : "Não");
-                row.createCell(3).setCellValue(convidado.dataResposta() == null ? null : convidado.dataResposta().getDayOfMonth() + "/" + convidado.dataResposta().getMonthValue() + "/" + convidado.dataResposta().getYear());
+                row.createCell(3).setCellValue(convidado.dataResposta() == null ? null : DataUtil.getDataFormatada(convidado.dataResposta()));
             }
 
             workbook.write(out);

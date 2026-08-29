@@ -10,6 +10,7 @@ import com.example.convidaja.gateways.EventoGateway;
 import com.example.convidaja.gateways.NotificacaoGateway;
 import com.example.convidaja.mappers.ConvidadoMapper;
 import com.example.convidaja.mappers.NotificacaoMapper;
+import com.example.convidaja.utils.DataUtil;
 
 public class AdicionarConvidadoUseCase {
     private static final String ASSUNTO_NOTIFICACAO = "Convite para %s.";
@@ -39,8 +40,8 @@ public class AdicionarConvidadoUseCase {
         if (adicionarConvidadoRequest.notificar()) {
             String conviteUrlFormatado = String.format(conviteUrl, convidadoSalvo.getId(), convidadoSalvo.getEmail());
             String assunto = String.format(ASSUNTO_NOTIFICACAO, evento.getNome());
-            String data = evento.getData().getDayOfMonth() + "/" + evento.getData().getMonthValue() + "/" + evento.getData().getYear();
-            String mensagem = String.format(MENSAGEM_NOTIFICACAO, evento.getNome(), data, evento.getEndereco(), conviteUrlFormatado);
+            String mensagem = String.format(MENSAGEM_NOTIFICACAO, evento.getNome(),
+                    DataUtil.getDataFormatada(evento.getData()), evento.getEndereco(), conviteUrlFormatado);
 
             Notificacao notificacao = NotificacaoMapper.toEntidade(convidadoSalvo.getEmail(), assunto, mensagem);
             notificacaoGateway.enviarNotificacao(NotificacaoMapper.toDto(notificacao));
