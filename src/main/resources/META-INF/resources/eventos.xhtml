@@ -301,6 +301,21 @@
                             update=":eventoDialog :form:tabelaEventos :form:agenda :growl"
                             styleClass="creation-button"/>
 
+                    <p:commandButton
+                            value="Excluir evento"
+                            icon="pi pi-trash"
+                            rendered="#{eventoController.dialogHeader == 'Editar evento'}"
+                            action="#{eventoController.excluirEvento}"
+                            update=":eventoDialog :form:tabelaEventos :form:agenda :growl"
+                            styleClass="ui-button-danger creation-button"/>
+
+                    <p:commandButton
+                            value="Consultar convidados"
+                            icon="pi pi-fw pi-user"
+                            rendered="#{eventoController.dialogHeader == 'Editar evento'}"
+                            action="#{eventoController.consultarConvidados}"
+                            styleClass="creation-button"/>
+
                 </div>
 
             </h:form>

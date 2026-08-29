@@ -340,6 +340,48 @@ public class EventoController {
         }
     }
 
+    public void excluirEvento() {
+
+        FacesContext context =
+                FacesContext.getCurrentInstance();
+
+        try {
+            eventoController.apagarEvento(id);
+
+            this.id = null;
+            this.nome = null;
+            this.data = null;
+            this.endereco = null;
+
+            context.addMessage(
+                    null,
+                    new FacesMessage(
+                            FacesMessage.SEVERITY_INFO,
+                            "Sucesso",
+                            "Evento apagado com sucesso."
+                    )
+            );
+
+            PrimeFaces.current().executeScript(
+                    "PF('tabelaEventos').getPaginator().setPage(0);"
+            );
+
+            PrimeFaces.current().executeScript(
+                    "PF('eventoDialog').hide();"
+            );
+        }
+        catch (NaoEncontradoException e) {
+            context.addMessage(
+                    null,
+                    new FacesMessage(
+                            FacesMessage.SEVERITY_ERROR,
+                            "Erro",
+                            e.getMessage()
+                    )
+            );
+        }
+    }
+
     public void consultarConvidados(Long eventoId) throws IOException {
         FacesContext context =
                 FacesContext.getCurrentInstance();
@@ -349,5 +391,16 @@ public class EventoController {
 
         context.getExternalContext()
                 .redirect(contextPath + "/convidados.xhtml?eventoId=" + eventoId);
+    }
+
+    public void consultarConvidados() throws IOException {
+        FacesContext context =
+                FacesContext.getCurrentInstance();
+
+        String contextPath =
+                context.getExternalContext().getRequestContextPath();
+
+        context.getExternalContext()
+                .redirect(contextPath + "/convidados.xhtml?eventoId=" + this.id);
     }
 }
