@@ -80,5 +80,7 @@ public class SolicitacaoRepoJpaImpl implements SolicitacaoDataSource {
     public void apagarSolicitacoesVencidas() {
         Query query = entityManager.createQuery("DELETE FROM SolicitacaoTrocaSenhaUsuarioJpa solicitacaoTrocaSenhaUsuario WHERE solicitacaoTrocaSenhaUsuario.solicitacao.validade < CURRENT_TIMESTAMP");
         query.executeUpdate();
+        query = entityManager.createQuery("DELETE FROM SolicitacaoJpa solicitacaoJpa WHERE solicitacaoJpa.validade < CURRENT_TIMESTAMP");
+        query.executeUpdate();
     }
 }
