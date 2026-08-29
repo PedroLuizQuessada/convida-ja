@@ -1,6 +1,7 @@
 package com.example.convidaja.infrastructure.arquivo.apachepoi.services;
 
 import com.example.convidaja.datasources.ArquivoConvidadosDataSource;
+import com.example.convidaja.dtos.ArquivoDto;
 import com.example.convidaja.dtos.ConvidadoDto;
 import com.example.convidaja.exceptions.GeracaoArquivoException;
 import com.example.convidaja.utils.DataUtil;
@@ -23,7 +24,7 @@ import java.util.List;
 @Profile("apachepoi")
 public class ArquivoConvidadosApachePoiImpl implements ArquivoConvidadosDataSource {
     @Override
-    public ByteArrayInputStream gerarArquivo(List<ConvidadoDto> convidados) {
+    public ArquivoDto gerarArquivo(List<ConvidadoDto> convidados) {
         try (Workbook workbook = new XSSFWorkbook();
              ByteArrayOutputStream out = new ByteArrayOutputStream()) {
 
@@ -47,7 +48,7 @@ public class ArquivoConvidadosApachePoiImpl implements ArquivoConvidadosDataSour
             }
 
             workbook.write(out);
-            return new ByteArrayInputStream(out.toByteArray());
+            return new ArquivoDto(new ByteArrayInputStream(out.toByteArray()), ".xlsx");
         }
         catch (IOException e) {
             log.error(Arrays.toString(e.getStackTrace()));

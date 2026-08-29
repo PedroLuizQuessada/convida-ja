@@ -4,6 +4,7 @@ import com.example.convidaja.datasources.ArquivoConvidadosDataSource;
 import com.example.convidaja.datasources.ConvidadoDataSource;
 import com.example.convidaja.datasources.EventoDataSource;
 import com.example.convidaja.datasources.NotificacaoDataSource;
+import com.example.convidaja.dtos.ArquivoDto;
 import com.example.convidaja.dtos.requests.*;
 import com.example.convidaja.dtos.responses.ConvidadoPageResponse;
 import com.example.convidaja.dtos.responses.ConvidadoResponse;
@@ -17,8 +18,6 @@ import com.example.convidaja.gateways.NotificacaoGateway;
 import com.example.convidaja.mappers.ConvidadoMapper;
 import com.example.convidaja.mappers.EventoMapper;
 import com.example.convidaja.usecases.*;
-
-import java.io.ByteArrayInputStream;
 
 public class ConvidadoController {
 
@@ -79,7 +78,7 @@ public class ConvidadoController {
         useCase.executar(removerConvidadoRequest);
     }
 
-    public ByteArrayInputStream gerarArquivoConvidados(Long eventoId) {
+    public ArquivoDto gerarArquivoConvidados(Long eventoId) {
         ConvidadoGateway convidadoGateway = new ConvidadoGateway(convidadoDataSource);
         ArquivoConvidadosGateway arquivoConvidadosGateway = new ArquivoConvidadosGateway(arquivoConvidadosDataSource);
 

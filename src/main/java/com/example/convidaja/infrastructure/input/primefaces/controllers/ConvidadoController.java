@@ -4,6 +4,7 @@ import com.example.convidaja.datasources.ArquivoConvidadosDataSource;
 import com.example.convidaja.datasources.ConvidadoDataSource;
 import com.example.convidaja.datasources.EventoDataSource;
 import com.example.convidaja.datasources.NotificacaoDataSource;
+import com.example.convidaja.dtos.ArquivoDto;
 import com.example.convidaja.dtos.requests.*;
 import com.example.convidaja.dtos.responses.ConvidadoPageResponse;
 import com.example.convidaja.dtos.responses.ConvidadoResponse;
@@ -329,7 +330,8 @@ public class ConvidadoController {
 
     public void baixarArquivo() throws IOException {
 
-        ByteArrayInputStream arquivo = convidadoController.gerarArquivoConvidados(this.eventoId);
+        ArquivoDto arquivoDto = convidadoController.gerarArquivoConvidados(this.eventoId);
+        ByteArrayInputStream arquivo = arquivoDto.file();
 
         byte[] bytes = arquivo.readAllBytes();
 
@@ -344,7 +346,7 @@ public class ConvidadoController {
 
         externalContext.setResponseHeader(
                 "Content-Disposition",
-                String.format("attachment; filename=\"convidados-%s.xlsx\"", this.eventoNome)
+                String.format("attachment; filename=\"convidados-%s%s\"", this.eventoNome, arquivoDto.extensao())
         );
 
         externalContext.setResponseContentLength(bytes.length);
