@@ -34,7 +34,7 @@ public class AtualizarEventoUseCase {
         }
 
         try {
-            evento.setDataFim(atualizarEventoRequest.dataFim());
+            evento.setDataFim(atualizarEventoRequest.dataInicio(), atualizarEventoRequest.dataFim());
         }
         catch (RuntimeException e) {
             mensagemErro = mensagemErro + " " + e.getMessage();

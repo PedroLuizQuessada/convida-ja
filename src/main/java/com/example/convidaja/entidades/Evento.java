@@ -34,6 +34,13 @@ public class Evento {
         }
 
         try {
+            validarDataFim(dataInicio, dataFim);
+        }
+        catch (RuntimeException e) {
+            mensagemErro = mensagemErro + " " + e.getMessage();
+        }
+
+        try {
             validarEndereco(endereco);
         }
         catch (RuntimeException e) {
@@ -68,8 +75,8 @@ public class Evento {
         this.dataInicio = dataInicio;
     }
 
-    public void setDataFim(LocalDateTime dataFim) {
-        validarDataFim(dataFim);
+    public void setDataFim(LocalDateTime dataInicio, LocalDateTime dataFim) {
+        validarDataFim(dataInicio, dataFim);
         this.dataFim = dataFim;
     }
 
@@ -95,9 +102,12 @@ public class Evento {
         }
     }
 
-    private void validarDataFim(LocalDateTime dataFim) {
+    private void validarDataFim(LocalDateTime dataInicio, LocalDateTime dataFim) {
         if (Objects.isNull(dataFim)) {
             throw new BadArgumentException("O evento deve possuir uma data de fim.");
+        }
+        if (!Objects.isNull(dataInicio) && dataFim.isBefore(dataInicio)) {
+            throw new BadArgumentException("A data de fim do evento deve ser posterior a data inicial.");
         }
     }
 
