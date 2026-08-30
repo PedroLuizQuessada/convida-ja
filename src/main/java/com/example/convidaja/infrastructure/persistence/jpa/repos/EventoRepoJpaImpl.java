@@ -55,6 +55,10 @@ public class EventoRepoJpaImpl implements EventoDataSource {
         EventoJpa evento = entityManager.find(EventoJpa.class, id);
         if (evento != null) {
             entityManager.remove(evento);
+
+            Query query = entityManager.createQuery("DELETE FROM ConvidadoJpa convidado WHERE convidado.evento = :eventoId");
+            query.setParameter("eventoId", id);
+            query.executeUpdate();
         }
     }
 

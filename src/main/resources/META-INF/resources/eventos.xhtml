@@ -175,8 +175,9 @@
                         <p:commandButton
                                 icon="pi pi-trash"
                                 title="Excluir evento"
-                                action="#{eventoController.excluirEvento(evento.id)}"
-                                update=":form:tabelaEventos :growl"
+                                action="#{eventoController.abrirExcluirEventoDialog(evento)}"
+                                update="excluirEventoDialog"
+                                oncomplete="PF('excluirEventoDialog').show();"
                                 styleClass="ui-button-danger"/>
 
                         <p:commandButton
@@ -305,8 +306,8 @@
                             value="Excluir evento"
                             icon="pi pi-trash"
                             rendered="#{eventoController.dialogHeader == 'Editar evento'}"
-                            action="#{eventoController.excluirEvento}"
-                            update=":eventoDialog :form:tabelaEventos :form:agenda :growl"
+                            update=":eventoDialog :excluirEventoDialog :form:tabelaEventos :form:agenda :growl"
+                            oncomplete="PF('excluirEventoDialog').show();"
                             styleClass="ui-button-danger creation-button"/>
 
                     <p:commandButton
@@ -321,6 +322,36 @@
             </h:form>
 
         </p:dialog>
+
+
+
+        <p:dialog
+                id="excluirEventoDialog"
+                widgetVar="excluirEventoDialog"
+                header="Tem certeza que deseja excluir o evento?"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="excluirEventoForm">
+
+                <div class="creation-content">
+
+                    <p:commandButton
+                            value="Excluir evento"
+                            icon="pi pi-trash"
+                            action="#{eventoController.excluirEvento}"
+                            update=":excluirEventoDialog :form:tabelaEventos :form:agenda :growl"
+                            styleClass="ui-button-danger"/>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
 
     </div>
 

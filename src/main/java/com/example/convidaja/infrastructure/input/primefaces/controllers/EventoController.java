@@ -222,6 +222,13 @@ public class EventoController {
         this.endereco = evento.endereco();
     }
 
+    public void abrirExcluirEventoDialog(EventoResponse evento) {
+        this.id = evento.id();
+        this.nome = evento.nome();
+        this.data = evento.data();
+        this.endereco = evento.endereco();
+    }
+
     public void selecionarEvento(SelectEvent<?> selectEvent) {
         ScheduleEvent<?> evento =
                 (ScheduleEvent<?>) selectEvent.getObject();
@@ -307,39 +314,6 @@ public class EventoController {
         }
     }
 
-    public void excluirEvento(Long id) {
-
-        FacesContext context =
-                FacesContext.getCurrentInstance();
-
-        try {
-            eventoController.apagarEvento(id);
-
-            context.addMessage(
-                    null,
-                    new FacesMessage(
-                            FacesMessage.SEVERITY_INFO,
-                            "Sucesso",
-                            "Evento apagado com sucesso."
-                    )
-            );
-
-            PrimeFaces.current().executeScript(
-                    "PF('tabelaEventos').getPaginator().setPage(0);"
-            );
-        }
-        catch (NaoEncontradoException e) {
-            context.addMessage(
-                    null,
-                    new FacesMessage(
-                            FacesMessage.SEVERITY_ERROR,
-                            "Erro",
-                            e.getMessage()
-                    )
-            );
-        }
-    }
-
     public void excluirEvento() {
 
         FacesContext context =
@@ -368,6 +342,10 @@ public class EventoController {
 
             PrimeFaces.current().executeScript(
                     "PF('eventoDialog').hide();"
+            );
+
+            PrimeFaces.current().executeScript(
+                    "PF('excluirEventoDialog').hide();"
             );
         }
         catch (NaoEncontradoException e) {
