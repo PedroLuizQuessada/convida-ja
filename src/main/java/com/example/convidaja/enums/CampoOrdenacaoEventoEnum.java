@@ -5,7 +5,8 @@ import lombok.Getter;
 public enum CampoOrdenacaoEventoEnum {
     ID("id"),
     NOME("nome"),
-    DATA("data"),
+    DATAINICIO("dataInicio"),
+    DATAFIM("dataFim"),
     ENDERECO("endereco");
 
     @Getter

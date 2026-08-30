@@ -20,7 +20,8 @@ public class GetEventosUseCase {
         return eventoGateway.getEventos(getEventosRequest.page(),
                 getEventosRequest.size(),
                 getEventosRequest.nome(),
-                getEventosRequest.data(),
+                getEventosRequest.dataInicio(),
+                getEventosRequest.dataFim(),
                 getEventosRequest.endereco(),
                 getEventosRequest.campoOrdenacao(),
                 getEventosRequest.ord());

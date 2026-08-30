@@ -45,8 +45,6 @@ public class EventoController {
     @Getter
     private LazyDataModel<EventoResponse> eventos;
 
-    private static final Long DURACAO_HORAS = 1L;
-
     @Getter
     @Setter
     private List<EventoResponse> listEventoResponse;
@@ -56,7 +54,11 @@ public class EventoController {
 
     @Getter
     @Setter
-    private LocalDate dataFiltro;
+    private LocalDate dataInicioFiltro;
+
+    @Getter
+    @Setter
+    private LocalDate dataFimFiltro;
 
     @Getter
     private String dialogHeader;
@@ -69,7 +71,11 @@ public class EventoController {
 
     @Getter
     @Setter
-    private LocalDateTime data;
+    private LocalDateTime dataInicio;
+
+    @Getter
+    @Setter
+    private LocalDateTime dataFim;
 
     @Getter
     @Setter
@@ -161,7 +167,8 @@ public class EventoController {
                                             page,
                                             pageSize,
                                             nome,
-                                            dataFiltro,
+                                            dataInicioFiltro,
+                                            dataFimFiltro,
                                             endereco,
                                             CampoOrdenacaoEventoEnum.get(sort),
                                             direction == null || direction.contains("asc")
@@ -196,8 +203,8 @@ public class EventoController {
                         addEvent(DefaultScheduleEvent.builder()
                                 .id(evento.id().toString())
                                 .title(evento.nome())
-                                .startDate(evento.data())
-                                .endDate(evento.data().plusHours(DURACAO_HORAS))
+                                .startDate(evento.dataInicio())
+                                .endDate(evento.dataFim())
                                 .description(evento.endereco())
                                 .build());
                     }
@@ -210,7 +217,8 @@ public class EventoController {
         this.dialogHeader = "Adicionar evento";
         this.id = null;
         this.nome = null;
-        this.data = null;
+        this.dataInicio = null;
+        this.dataFim = null;
         this.endereco = null;
     }
 
@@ -218,14 +226,16 @@ public class EventoController {
         this.dialogHeader = "Editar evento";
         this.id = evento.id();
         this.nome = evento.nome();
-        this.data = evento.data();
+        this.dataInicio = evento.dataInicio();
+        this.dataFim = evento.dataFim();
         this.endereco = evento.endereco();
     }
 
     public void abrirExcluirEventoDialog(EventoResponse evento) {
         this.id = evento.id();
         this.nome = evento.nome();
-        this.data = evento.data();
+        this.dataInicio = evento.dataInicio();
+        this.dataFim = evento.dataFim();
         this.endereco = evento.endereco();
     }
 
@@ -236,7 +246,8 @@ public class EventoController {
         this.dialogHeader = "Editar evento";
         this.id = Long.valueOf(evento.getId());
         this.nome = evento.getTitle();
-        this.data = evento.getStartDate();
+        this.dataInicio = evento.getStartDate();
+        this.dataFim = evento.getEndDate();
         this.endereco = evento.getDescription();
     }
 
@@ -246,7 +257,7 @@ public class EventoController {
                 FacesContext.getCurrentInstance();
 
         try {
-            eventoController.criarEvento(new CriarEventoRequest(nome, data, endereco));
+            eventoController.criarEvento(new CriarEventoRequest(nome, dataInicio, dataFim, endereco));
 
             context.addMessage(
                     null,
@@ -283,7 +294,7 @@ public class EventoController {
                 FacesContext.getCurrentInstance();
 
         try {
-            eventoController.atualizarEvento(id, new AtualizarEventoRequest(nome, data, endereco));
+            eventoController.atualizarEvento(id, new AtualizarEventoRequest(nome, dataInicio, dataFim, endereco));
 
             context.addMessage(
                     null,
@@ -324,7 +335,8 @@ public class EventoController {
 
             this.id = null;
             this.nome = null;
-            this.data = null;
+            this.dataInicio = null;
+            this.dataFim = null;
             this.endereco = null;
 
             context.addMessage(

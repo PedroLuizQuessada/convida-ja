@@ -4,7 +4,7 @@ import com.example.convidaja.enums.CampoOrdenacaoEventoEnum;
 
 import java.time.LocalDate;
 
-public record GetEventosRequest(Integer page, Integer size, String nome, LocalDate data, String endereco, CampoOrdenacaoEventoEnum campoOrdenacao, Boolean ord) {
+public record GetEventosRequest(Integer page, Integer size, String nome, LocalDate dataInicio, LocalDate dataFim, String endereco, CampoOrdenacaoEventoEnum campoOrdenacao, Boolean ord) {
 
     public GetEventosRequest {
         page = page == null ? 0 : page;

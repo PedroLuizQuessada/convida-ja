@@ -61,7 +61,7 @@ public class ConviteController {
                 this.convidadoEmail = convidadoEmail;
                 ConvidadoResponse convidado = conviteController.getConvidadoByIdAndEmail(this.convidadoId, this.convidadoEmail);
                 EventoResponse evento = conviteController.getEvento(convidado.evento());
-                this.header = String.format("Você foi convidado para %s que acontecerá em %s. O evento acontecerá em %s", evento.nome(), evento.dataFormatada(), evento.endereco());
+                this.header = String.format("Você foi convidado para %s que acontecerá das %s até às %s. O evento acontecerá em %s.", evento.nome(), evento.dataInicioFormatada(), evento.dataFimFormatada(), evento.endereco());
                 this.confirmacaoDesabilitada = false;
             }
             catch (NumberFormatException | NaoEncontradoException ex) {

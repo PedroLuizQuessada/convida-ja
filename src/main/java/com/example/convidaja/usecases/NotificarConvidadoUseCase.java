@@ -8,7 +8,7 @@ import com.example.convidaja.utils.DataUtil;
 
 public class NotificarConvidadoUseCase {
     private static final String ASSUNTO_NOTIFICACAO = "Convite para %s.";
-    private static final String MENSAGEM_NOTIFICACAO = "Você foi convidado para %s que acontecerá em %s. O evento acontecerá em %s. Para responder ao convite, basta acessar %s. Favor não responder este e-mail.";
+    private static final String MENSAGEM_NOTIFICACAO = "Você foi convidado para %s que acontecerá das %s até às %s. O evento acontecerá em %s. Para responder ao convite, basta acessar %s. Favor não responder este e-mail.";
     private final String conviteUrl;
     private final NotificacaoGateway notificacaoGateway;
 
@@ -21,7 +21,9 @@ public class NotificarConvidadoUseCase {
         String conviteUrlFormatado = String.format(conviteUrl, notificarConvidadoRequest.convidadoId(), notificarConvidadoRequest.convidadoEmail());
         String assunto = String.format(ASSUNTO_NOTIFICACAO, notificarConvidadoRequest.eventoNome());
         String mensagem = String.format(MENSAGEM_NOTIFICACAO, notificarConvidadoRequest.eventoNome(),
-                DataUtil.getDataFormatada(notificarConvidadoRequest.eventoData()), notificarConvidadoRequest.eventoEndereco(), conviteUrlFormatado);
+                DataUtil.getDataFormatada(notificarConvidadoRequest.eventoDataInicio()),
+                DataUtil.getDataFormatada(notificarConvidadoRequest.eventoDataFim()),
+                notificarConvidadoRequest.eventoEndereco(), conviteUrlFormatado);
 
         Notificacao notificacao = NotificacaoMapper.toEntidade(notificarConvidadoRequest.convidadoEmail(), assunto, mensagem);
         notificacaoGateway.enviarNotificacao(NotificacaoMapper.toDto(notificacao));

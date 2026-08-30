@@ -23,13 +23,16 @@ public class EventoJpa {
     @Column(nullable = false, length = 45)
     private String nome;
 
-    @Column(nullable = false)
-    private LocalDateTime data;
+    @Column(nullable = false, name = "data_inicio")
+    private LocalDateTime dataInicio;
+
+    @Column(nullable = false, name = "data_fim")
+    private LocalDateTime dataFim;
 
     @Column(nullable = false, length = 255)
     private String endereco;
 
-    public EventoJpa(Long id, String nome, LocalDateTime data, String endereco) {
+    public EventoJpa(Long id, String nome, LocalDateTime dataInicio, LocalDateTime dataFim, String endereco) {
         String mensagemErro = "";
 
         try {
@@ -40,7 +43,14 @@ public class EventoJpa {
         }
 
         try {
-            validarData(data);
+            validarDataInicio(dataInicio);
+        }
+        catch (RuntimeException e) {
+            mensagemErro = mensagemErro + " " + e.getMessage();
+        }
+
+        try {
+            validarDataFim(dataFim);
         }
         catch (RuntimeException e) {
             mensagemErro = mensagemErro + " " + e.getMessage();
@@ -58,7 +68,8 @@ public class EventoJpa {
 
         this.id = id;
         this.nome = nome;
-        this.data = data;
+        this.dataInicio = dataInicio;
+        this.dataFim = dataFim;
         this.endereco = endereco;
     }
 
@@ -70,9 +81,14 @@ public class EventoJpa {
             throw new BadJpaArgumentException("O nome do evento deve possuir até 45 caracteres para ser armazenado no banco de dados.");
     }
 
-    private void validarData(LocalDateTime data) {
-        if (Objects.isNull(data))
-            throw new BadJpaArgumentException("O evento deve possuir uma data para ser armazenado no banco de dados.");
+    private void validarDataInicio(LocalDateTime dataInicio) {
+        if (Objects.isNull(dataInicio))
+            throw new BadJpaArgumentException("O evento deve possuir uma data de início para ser armazenado no banco de dados.");
+    }
+
+    private void validarDataFim(LocalDateTime dataFim) {
+        if (Objects.isNull(dataFim))
+            throw new BadJpaArgumentException("O evento deve possuir uma data de fim para ser armazenado no banco de dados.");
     }
 
     private void validarEndereco(String endereco) {

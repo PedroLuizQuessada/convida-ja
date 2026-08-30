@@ -127,22 +127,46 @@
 
 
                     <p:column
-                            field="data"
-                            headerText="Data"
-                            sortBy="#{evento.data}">
+                            field="dataInicio"
+                            headerText="Data início"
+                            sortBy="#{evento.dataInicio}">
 
                         <f:facet name="filter">
 
                             <p:datePicker
-                                    id="filtroData"
+                                    id="filtroDataInicio"
                                     pattern="dd/MM/yyyy"
-                                    value="#{eventoController.dataFiltro}"
+                                    value="#{eventoController.dataInicioFiltro}"
                                     selectionMode="single"
                                     onchange="PF('tabelaEventos').filter()"/>
 
                         </f:facet>
 
-                        <h:outputText value="#{evento.dataFormatada}">
+                        <h:outputText value="#{evento.dataInicioFormatada}">
+                            <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
+                        </h:outputText>
+
+                    </p:column>
+
+
+
+                    <p:column
+                            field="dataFim"
+                            headerText="Data fim"
+                            sortBy="#{evento.dataFim}">
+
+                        <f:facet name="filter">
+
+                            <p:datePicker
+                                    id="filtroDataFim"
+                                    pattern="dd/MM/yyyy"
+                                    value="#{eventoController.dataFimFiltro}"
+                                    selectionMode="single"
+                                    onchange="PF('tabelaEventos').filter()"/>
+
+                        </f:facet>
+
+                        <h:outputText value="#{evento.dataFimFormatada}">
                             <f:convertDateTime pattern="dd/MM/yyyy HH:mm"/>
                         </h:outputText>
 
@@ -254,17 +278,36 @@
                     <div class="creation-field">
 
                         <p:outputLabel
-                                for="data"
-                                value="Informe a data e hora"/>
+                                for="dataInicio"
+                                value="Informe a data e hora de início"/>
 
                         <p:datePicker
-                                id="data"
-                                value="#{eventoController.data}"
+                                id="dataInicio"
+                                value="#{eventoController.dataInicio}"
                                 pattern="dd/MM/yyyy HH:mm"
                                 showTime="true"
                                 hourFormat="24"
                                 required="true"
-                                requiredMessage="Informe a data e hora."
+                                requiredMessage="Informe a data e hora de início."
+                                style="width: 100%;"
+                                inputStyle="width: 100%;"/>
+
+                    </div>
+
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="dataFim"
+                                value="Informe a data e hora de fim"/>
+
+                        <p:datePicker
+                                id="dataFim"
+                                value="#{eventoController.dataFim}"
+                                pattern="dd/MM/yyyy HH:mm"
+                                showTime="true"
+                                hourFormat="24"
+                                required="true"
+                                requiredMessage="Informe a data e hora de fim."
                                 style="width: 100%;"
                                 inputStyle="width: 100%;"/>
 

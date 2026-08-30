@@ -38,8 +38,8 @@ public class EventoGateway {
         eventoDataSource.deleteEventoById(id);
     }
 
-    public EventoPageResponse getEventos(Integer page, Integer size, String nome, LocalDate data, String endereco, CampoOrdenacaoEventoEnum campoOrdenacao, Boolean ord) {
-        return eventoDataSource.getEventos(page, size, nome, data, endereco, campoOrdenacao, ord);
+    public EventoPageResponse getEventos(Integer page, Integer size, String nome, LocalDate dataInicio, LocalDate dataFim, String endereco, CampoOrdenacaoEventoEnum campoOrdenacao, Boolean ord) {
+        return eventoDataSource.getEventos(page, size, nome, dataInicio, dataFim, endereco, campoOrdenacao, ord);
     }
 
     public List<EventoResponse> getEventosByDate(LocalDateTime inicio, LocalDateTime fim) {

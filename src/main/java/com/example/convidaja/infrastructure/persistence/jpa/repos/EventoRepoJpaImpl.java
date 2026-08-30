@@ -63,7 +63,7 @@ public class EventoRepoJpaImpl implements EventoDataSource {
     }
 
     @Override
-    public EventoPageResponse getEventos(Integer page, Integer size, String nome, LocalDate data, String endereco, CampoOrdenacaoEventoEnum campoOrdenacao, Boolean ord) {
+    public EventoPageResponse getEventos(Integer page, Integer size, String nome, LocalDate dataInicio, LocalDate dataFim, String endereco, CampoOrdenacaoEventoEnum campoOrdenacao, Boolean ord) {
         int offset = Math.max(0, page) * Math.max(1, size);
 
         StringBuilder jpql = new StringBuilder("SELECT evento FROM EventoJpa evento WHERE 1 = 1");
@@ -74,9 +74,14 @@ public class EventoRepoJpaImpl implements EventoDataSource {
             jpqlCount.append(" AND LOWER(evento.nome) LIKE :nome");
         }
 
-        if (data != null) {
-            jpql.append(" AND evento.data >= :inicio AND evento.data <= :fim");
-            jpqlCount.append(" AND evento.data >= :inicio AND evento.data <= :fim");
+        if (dataInicio != null) {
+            jpql.append(" AND evento.dataInicio >= :dataInicioStart AND evento.dataInicio <= :dataInicioEnd");
+            jpqlCount.append(" AND evento.dataInicio >= :dataInicioStart AND evento.dataInicio <= :dataInicioEnd");
+        }
+
+        if (dataFim != null) {
+            jpql.append(" AND evento.dataFim >= :dataFimStart AND evento.dataFim <= :dataFimEnd");
+            jpqlCount.append(" AND evento.dataFim >= :dataFimStart AND evento.dataFim <= :dataFimEnd");
         }
 
         if (endereco != null && !endereco.isBlank()) {
@@ -99,14 +104,24 @@ public class EventoRepoJpaImpl implements EventoDataSource {
             queryCount.setParameter("nome", "%" + nome.toLowerCase() + "%");
         }
 
-        if (data != null) {
-            LocalDateTime inicio = data.atStartOfDay();
-            LocalDateTime fim = data.plusDays(1).atStartOfDay();
+        if (dataInicio != null) {
+            LocalDateTime inicio = dataInicio.atStartOfDay();
+            LocalDateTime fim = dataInicio.plusDays(1).atStartOfDay();
 
-            query.setParameter("inicio", inicio);
-            query.setParameter("fim", fim);
-            queryCount.setParameter("inicio", inicio);
-            queryCount.setParameter("fim", fim);
+            query.setParameter("dataInicioStart", inicio);
+            query.setParameter("dataInicioEnd", fim);
+            queryCount.setParameter("dataInicioStart", inicio);
+            queryCount.setParameter("dataInicioEnd", fim);
+        }
+
+        if (dataFim != null) {
+            LocalDateTime inicio = dataFim.atStartOfDay();
+            LocalDateTime fim = dataFim.plusDays(1).atStartOfDay();
+
+            query.setParameter("dataFimStart", inicio);
+            query.setParameter("dataFimEnd", fim);
+            queryCount.setParameter("dataFimStart", inicio);
+            queryCount.setParameter("dataFimEnd", fim);
         }
 
         if (endereco != null && !endereco.isBlank()) {
@@ -126,7 +141,7 @@ public class EventoRepoJpaImpl implements EventoDataSource {
 
     @Override
     public List<EventoResponse> getEventosByDate(LocalDateTime inicio, LocalDateTime fim) {
-        TypedQuery<EventoJpa> query = entityManager.createQuery("SELECT evento FROM EventoJpa evento WHERE evento.data >= :inicio AND evento.data <= :fim", EventoJpa.class);
+        TypedQuery<EventoJpa> query = entityManager.createQuery("SELECT evento FROM EventoJpa evento WHERE evento.dataInicio >= :inicio AND evento.dataInicio <= :fim", EventoJpa.class);
         query.setParameter("inicio", inicio);
         query.setParameter("fim", fim);
         return query.getResultList().stream().map(eventoJpaDtoMapper::toResponse).toList();

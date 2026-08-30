@@ -52,7 +52,9 @@ public class ConvidadoController {
     @Getter
     private String eventoNome;
 
-    private LocalDateTime eventoData;
+    private LocalDateTime eventoDataInicio;
+
+    private LocalDateTime eventoDataFim;
 
     private String eventoEndereco;
 
@@ -116,7 +118,8 @@ public class ConvidadoController {
                 this.eventoId = Long.parseLong(eventoId);
                 EventoResponse evento = convidadoController.getEvento(this.eventoId);
                 this.eventoNome = evento.nome();
-                this.eventoData = evento.data();
+                this.eventoDataInicio = evento.dataInicio();
+                this.eventoDataFim = evento.dataFim();
                 this.eventoEndereco = evento.endereco();
             }
             catch (NumberFormatException | NaoEncontradoException ex) {
@@ -219,7 +222,7 @@ public class ConvidadoController {
 
         try {
             convidadoController.notificarConvidado(conviteUrl,
-                    new NotificarConvidadoRequest(convidado.id(), convidado.email(), eventoNome, eventoData, eventoEndereco));
+                    new NotificarConvidadoRequest(convidado.id(), convidado.email(), eventoNome, eventoDataInicio, eventoDataFim, eventoEndereco));
 
             context.addMessage(
                     null,

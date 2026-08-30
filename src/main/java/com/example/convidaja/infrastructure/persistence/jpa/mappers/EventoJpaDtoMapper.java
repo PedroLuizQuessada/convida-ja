@@ -11,14 +11,14 @@ import org.springframework.stereotype.Component;
 public class EventoJpaDtoMapper {
 
     public EventoJpa toJpa(EventoDto eventoDto) {
-        return new EventoJpa(eventoDto.id(), eventoDto.nome(), eventoDto.data(), eventoDto.endereco());
+        return new EventoJpa(eventoDto.id(), eventoDto.nome(), eventoDto.dataInicio(), eventoDto.dataFim(), eventoDto.endereco());
     }
 
     public EventoDto toDto(EventoJpa eventoJpa) {
-        return new EventoDto(eventoJpa.getId(), eventoJpa.getNome(), eventoJpa.getData(), eventoJpa.getEndereco());
+        return new EventoDto(eventoJpa.getId(), eventoJpa.getNome(), eventoJpa.getDataInicio(), eventoJpa.getDataFim(), eventoJpa.getEndereco());
     }
 
     public EventoResponse toResponse(EventoJpa eventoJpa) {
-        return new EventoResponse(eventoJpa.getId(), eventoJpa.getNome(), eventoJpa.getData(), eventoJpa.getEndereco());
+        return new EventoResponse(eventoJpa.getId(), eventoJpa.getNome(), eventoJpa.getDataInicio(), eventoJpa.getDataFim(), eventoJpa.getEndereco());
     }
 }

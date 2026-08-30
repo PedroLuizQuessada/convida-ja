@@ -12,7 +12,7 @@ import com.example.convidaja.utils.DataUtil;
 
 public class RemoverConvidadoUseCase {
     private static final String ASSUNTO_NOTIFICACAO = "O convite para %s foi revogado.";
-    private static final String MENSAGEM_NOTIFICACAO = "Seu convite para %s que acontecerá em %s foi revogado. Favor não responder este e-mail.";
+    private static final String MENSAGEM_NOTIFICACAO = "Seu convite para %s que acontecerá das %s às %s foi revogado. Favor não responder este e-mail.";
     private final ConvidadoGateway convidadoGateway;
     private final EventoGateway eventoGateway;
     private final NotificacaoGateway notificacaoGateway;
@@ -31,7 +31,7 @@ public class RemoverConvidadoUseCase {
 
         if (removerConvidadoRequest.notificar()) {
             String assunto = String.format(ASSUNTO_NOTIFICACAO, evento.getNome());
-            String mensagem = String.format(MENSAGEM_NOTIFICACAO, evento.getNome(), DataUtil.getDataFormatada(evento.getData()));
+            String mensagem = String.format(MENSAGEM_NOTIFICACAO, evento.getNome(), DataUtil.getDataFormatada(evento.getDataInicio()), DataUtil.getDataFormatada(evento.getDataFim()));
 
             Notificacao notificacao = NotificacaoMapper.toEntidade(convidado.getEmail(), assunto, mensagem);
             notificacaoGateway.enviarNotificacao(NotificacaoMapper.toDto(notificacao));

@@ -29,6 +29,6 @@ public class NotificacaoJavaMailSenderImpl implements NotificacaoDataSource {
         mailMessage.setTo(notificacaoDto.destinatario());
         mailMessage.setSubject(notificacaoDto.assunto());
         mailMessage.setText(notificacaoDto.mensagem());
-        javaMailSender.send(mailMessage);
+//        javaMailSender.send(mailMessage);
     }
 }

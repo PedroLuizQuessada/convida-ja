@@ -11,10 +11,11 @@ public class Evento {
 
     private final Long id;
     private String nome;
-    private LocalDateTime data;
+    private LocalDateTime dataInicio;
+    private LocalDateTime dataFim;
     private String endereco;
 
-    public Evento(Long id, String nome, LocalDateTime data, String endereco) {
+    public Evento(Long id, String nome, LocalDateTime dataInicio, LocalDateTime dataFim, String endereco) {
         String mensagemErro = "";
 
         try {
@@ -25,7 +26,7 @@ public class Evento {
         }
 
         try {
-            validarData(data);
+            validarDataInicio(dataInicio);
         }
         catch (RuntimeException e) {
             mensagemErro = mensagemErro + " " + e.getMessage();
@@ -43,7 +44,8 @@ public class Evento {
 
         this.id = id;
         this.nome = nome;
-        this.data = data;
+        this.dataInicio = dataInicio;
+        this.dataFim = dataFim;
         this.endereco = endereco;
     }
 
@@ -52,9 +54,14 @@ public class Evento {
         this.nome = nome;
     }
 
-    public void setData(LocalDateTime data) {
-        validarData(data);
-        this.data = data;
+    public void setDataInicio(LocalDateTime dataInicio) {
+        validarDataInicio(dataInicio);
+        this.dataInicio = dataInicio;
+    }
+
+    public void setDataFim(LocalDateTime dataFim) {
+        validarDataFim(dataFim);
+        this.dataFim = dataFim;
     }
 
     public void setEndereco(String endereco) {
@@ -68,9 +75,15 @@ public class Evento {
         }
     }
 
-    private void validarData(LocalDateTime data) {
-        if (Objects.isNull(data)) {
-            throw new BadArgumentException("O evento deve possuir uma data.");
+    private void validarDataInicio(LocalDateTime dataInicio) {
+        if (Objects.isNull(dataInicio)) {
+            throw new BadArgumentException("O evento deve possuir uma data de início.");
+        }
+    }
+
+    private void validarDataFim(LocalDateTime dataFim) {
+        if (Objects.isNull(dataFim)) {
+            throw new BadArgumentException("O evento deve possuir uma data de fim.");
         }
     }
 
