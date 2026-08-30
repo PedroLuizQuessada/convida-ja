@@ -168,8 +168,9 @@
                                 icon="pi pi-trash"
                                 title="Excluir usuário"
                                 rendered="#{usuario.tipo != 'ADMIN'}"
-                                action="#{usuarioController.excluirUsuario(usuario.id)}"
-                                update=":form:tabelaUsuarios :growl"
+                                action="#{usuarioController.abrirExcluirUsuarioDialog(usuario)}"
+                                update="excluirUsuarioDialog"
+                                oncomplete="PF('excluirUsuarioDialog').show();"
                                 styleClass="ui-button-danger"/>
 
                         <p:commandButton
@@ -284,11 +285,48 @@
                             update=":usuarioDialog :form:tabelaUsuarios :growl"
                             styleClass="creation-button"/>
 
+                    <p:commandButton
+                            value="Excluir usuário"
+                            icon="pi pi-trash"
+                            rendered="#{usuarioController.dialogHeader == 'Editar usuário'}"
+                            update=":usuarioDialog :excluirUsuarioDialog :form:tabelaUsuarios :growl"
+                            oncomplete="PF('excluirUsuarioDialog').show();"
+                            styleClass="ui-button-danger creation-button"/>
+
                 </div>
 
             </h:form>
 
         </p:dialog>
+
+
+        <p:dialog
+                id="excluirUsuarioDialog"
+                widgetVar="excluirUsuarioDialog"
+                header="Tem certeza que deseja excluir o usuário?"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="excluirUsuarioForm">
+
+                <div class="creation-content">
+
+                    <p:commandButton
+                            value="Excluir usuário"
+                            icon="pi pi-trash"
+                            action="#{usuarioController.excluirUsuario}"
+                            update=":excluirUsuarioDialog :form:tabelaUsuarios :growl"
+                            styleClass="ui-button-danger"/>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
 
     </div>
 

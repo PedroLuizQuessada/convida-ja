@@ -143,6 +143,13 @@ public class UsuarioController {
         this.tipo = usuario.tipo();
     }
 
+    public void abrirExcluirUsuarioDialog(UsuarioResponse usuario) {
+        this.id = usuario.id();
+        this.email = usuario.email();
+        this.senha = null;
+        this.tipo = usuario.tipo();
+    }
+
     public void adicionarUsuario() {
 
         FacesContext context =
@@ -217,13 +224,18 @@ public class UsuarioController {
         }
     }
 
-    public void excluirUsuario(Long id) {
+    public void excluirUsuario() {
 
         FacesContext context =
                 FacesContext.getCurrentInstance();
 
         try {
             usuarioController.apagarUsuario(id);
+
+            this.id = null;
+            this.email = null;
+            this.senha = null;
+            this.tipo = null;
 
             context.addMessage(
                     null,
@@ -236,6 +248,14 @@ public class UsuarioController {
 
             PrimeFaces.current().executeScript(
                     "PF('tabelaUsuarios').getPaginator().setPage(0);"
+            );
+
+            PrimeFaces.current().executeScript(
+                    "PF('usuarioDialog').hide();"
+            );
+
+            PrimeFaces.current().executeScript(
+                    "PF('excluirUsuarioDialog').hide();"
             );
         }
         catch (NaoEncontradoException e) {
