@@ -32,7 +32,10 @@ public class EventoJpa {
     @Column(nullable = false, length = 255)
     private String endereco;
 
-    public EventoJpa(Long id, String nome, LocalDateTime dataInicio, LocalDateTime dataFim, String endereco) {
+    @Column(nullable = false, length = 255)
+    private String mensagemConvite;
+
+    public EventoJpa(Long id, String nome, LocalDateTime dataInicio, LocalDateTime dataFim, String endereco, String mensagemConvite) {
         String mensagemErro = "";
 
         try {
@@ -63,6 +66,13 @@ public class EventoJpa {
             mensagemErro = mensagemErro + " " + e.getMessage();
         }
 
+        try {
+            validarMensagemConvite(mensagemConvite);
+        }
+        catch (RuntimeException e) {
+            mensagemErro = mensagemErro + " " + e.getMessage();
+        }
+
         if (!mensagemErro.isEmpty())
             throw new BadJpaArgumentException(mensagemErro);
 
@@ -71,6 +81,7 @@ public class EventoJpa {
         this.dataInicio = dataInicio;
         this.dataFim = dataFim;
         this.endereco = endereco;
+        this.mensagemConvite = mensagemConvite;
     }
 
     private void validarNome(String nome) {
@@ -97,5 +108,13 @@ public class EventoJpa {
 
         if (endereco.length() > 255)
             throw new BadJpaArgumentException("O endereço do evento deve possuir até 255 caracteres para ser armazenado no banco de dados.");
+    }
+
+    private void validarMensagemConvite(String mensagemConvite) {
+        if (Objects.isNull(mensagemConvite))
+            throw new BadJpaArgumentException("O evento deve possuir uma mensagem de convite para ser armazenado no banco de dados.");
+
+        if (mensagemConvite.length() > 255)
+            throw new BadJpaArgumentException("A mensagem de convite do evento deve possuir até 255 caracteres para ser armazenada no banco de dados.");
     }
 }

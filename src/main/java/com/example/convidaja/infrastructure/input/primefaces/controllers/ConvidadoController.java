@@ -58,6 +58,8 @@ public class ConvidadoController {
 
     private String eventoEndereco;
 
+    private String eventoMensagemConvite;
+
     @Setter
     @Getter
     private ConvidadoPageResponse convidadoPageResponse;
@@ -121,6 +123,7 @@ public class ConvidadoController {
                 this.eventoDataInicio = evento.dataInicio();
                 this.eventoDataFim = evento.dataFim();
                 this.eventoEndereco = evento.endereco();
+                this.eventoMensagemConvite = evento.mensagemConvite();
             }
             catch (NumberFormatException | NaoEncontradoException ex) {
                 String contextPath =
@@ -222,7 +225,14 @@ public class ConvidadoController {
 
         try {
             convidadoController.notificarConvidado(conviteUrl,
-                    new NotificarConvidadoRequest(convidado.id(), convidado.email(), eventoNome, eventoDataInicio, eventoDataFim, eventoEndereco));
+                    new NotificarConvidadoRequest(
+                            convidado.id(),
+                            convidado.email(),
+                            eventoMensagemConvite,
+                            eventoNome,
+                            eventoDataInicio,
+                            eventoDataFim,
+                            eventoEndereco));
 
             context.addMessage(
                     null,

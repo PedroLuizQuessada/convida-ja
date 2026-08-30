@@ -14,8 +14,9 @@ public class Evento {
     private LocalDateTime dataInicio;
     private LocalDateTime dataFim;
     private String endereco;
+    private String mensagemConvite;
 
-    public Evento(Long id, String nome, LocalDateTime dataInicio, LocalDateTime dataFim, String endereco) {
+    public Evento(Long id, String nome, LocalDateTime dataInicio, LocalDateTime dataFim, String endereco, String mensagemConvite) {
         String mensagemErro = "";
 
         try {
@@ -39,6 +40,13 @@ public class Evento {
             mensagemErro = mensagemErro + " " + e.getMessage();
         }
 
+        try {
+            validarMensagemConvite(mensagemConvite);
+        }
+        catch (RuntimeException e) {
+            mensagemErro = mensagemErro + " " + e.getMessage();
+        }
+
         if (!mensagemErro.isEmpty())
             throw new BadArgumentException(mensagemErro);
 
@@ -47,6 +55,7 @@ public class Evento {
         this.dataInicio = dataInicio;
         this.dataFim = dataFim;
         this.endereco = endereco;
+        this.mensagemConvite = mensagemConvite;
     }
 
     public void setNome(String nome) {
@@ -67,6 +76,11 @@ public class Evento {
     public void setEndereco(String endereco) {
         validarEndereco(endereco);
         this.endereco = endereco;
+    }
+
+    public void setMensagemConvite(String mensagemConvite) {
+        validarMensagemConvite(mensagemConvite);
+        this.mensagemConvite = mensagemConvite;
     }
 
     private void validarNome(String nome) {
@@ -90,6 +104,12 @@ public class Evento {
     private void validarEndereco(String endereco) {
         if (Objects.isNull(endereco) || endereco.isEmpty()) {
             throw new BadArgumentException("O evento deve possuir um endereço.");
+        }
+    }
+
+    private void validarMensagemConvite(String mensagemConvite) {
+        if (Objects.isNull(mensagemConvite) || mensagemConvite.isEmpty()) {
+            throw new BadArgumentException("O evento deve possuir uma mensagem de convite.");
         }
     }
 }

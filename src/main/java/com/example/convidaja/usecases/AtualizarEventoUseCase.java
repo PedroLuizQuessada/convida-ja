@@ -47,6 +47,13 @@ public class AtualizarEventoUseCase {
             mensagemErro = mensagemErro + " " + e.getMessage();
         }
 
+        try {
+            evento.setMensagemConvite(atualizarEventoRequest.mensagemConvite());
+        }
+        catch (RuntimeException e) {
+            mensagemErro = mensagemErro + " " + e.getMessage();
+        }
+
         if (!mensagemErro.isEmpty())
             throw new BadArgumentException(mensagemErro);
 

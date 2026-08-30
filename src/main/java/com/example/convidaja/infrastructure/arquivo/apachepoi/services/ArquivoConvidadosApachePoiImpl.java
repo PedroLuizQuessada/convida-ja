@@ -44,7 +44,7 @@ public class ArquivoConvidadosApachePoiImpl implements ArquivoConvidadosDataSour
                 row.createCell(0).setCellValue(convidado.nome());
                 row.createCell(1).setCellValue(convidado.email());
                 row.createCell(2).setCellValue(convidado.confirmado() != null && convidado.confirmado() ? "Sim" : "Não");
-                row.createCell(3).setCellValue(convidado.dataResposta() == null ? null : DataUtil.getDataFormatada(convidado.dataResposta()));
+                row.createCell(3).setCellValue(convidado.dataResposta() == null ? null : DataUtil.getDataHoraFormatada(convidado.dataResposta()));
             }
 
             workbook.write(out);

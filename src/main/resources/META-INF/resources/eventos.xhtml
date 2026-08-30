@@ -344,6 +344,20 @@
 
                     </div>
 
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="mensagemConvite"
+                                value="Informe uma mensagem para ser enviada no convite"/>
+
+                        <p:inputText
+                                id="mensagemConvite"
+                                value="#{eventoController.mensagemConvite}"
+                                required="true"
+                                requiredMessage="Informe a mensagem de convite."
+                                style="width: 100%;"/>
+
+                    </div>
 
                     <p:commandButton
                             value="Adicionar evento"
@@ -376,6 +390,13 @@
                             action="#{eventoController.consultarConvidados}"
                             styleClass="creation-button"/>
 
+                    <p:commandButton
+                            value="Prévia do convite"
+                            icon="pi pi-eye"
+                            update=":conviteDialog"
+                            oncomplete="PF('conviteDialog').show();"
+                            styleClass="creation-button"/>
+
                 </div>
 
             </h:form>
@@ -406,6 +427,70 @@
                             styleClass="ui-button-danger"/>
 
                 </div>
+
+            </h:form>
+
+        </p:dialog>
+
+
+
+        <p:dialog
+                id="conviteDialog"
+                widgetVar="conviteDialog"
+                header="Este é o convite que será enviado"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="400">
+
+            <h:form id="conviteForm">
+
+                <p>#{eventoController.mensagemConvite}</p>
+
+                <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
+                    <tr>
+                        <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                            Evento
+                        </td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">
+                            #{eventoController.nome}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                            Data
+                        </td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">
+                            #{eventoController.dataInicioFormatada}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                            Horário
+                        </td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">
+                            #{eventoController.horarioInicioFormatado} às #{eventoController.horarioFimFormatado}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                            Endereço
+                        </td>
+                        <td style="border: 1px solid #ddd; padding: 8px;">
+                            #{eventoController.endereco}
+                        </td>
+                    </tr>
+                </table>
+
+                <p>
+                    Para responder ao convite, basta
+                    <span style="color: #0d6efd; text-decoration: underline;">
+                        acessar este link
+                    </span>.
+                </p>
+
+                <p>Favor não responder este e-mail.</p>
 
             </h:form>
 

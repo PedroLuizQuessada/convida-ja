@@ -8,6 +8,7 @@ import com.example.convidaja.enums.CampoOrdenacaoEventoEnum;
 import com.example.convidaja.exceptions.BadArgumentException;
 import com.example.convidaja.exceptions.NaoEncontradoException;
 import com.example.convidaja.infrastructure.input.primefaces.utils.PrimeFacesUtil;
+import com.example.convidaja.utils.DataUtil;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
@@ -80,6 +81,10 @@ public class EventoController {
     @Getter
     @Setter
     private String endereco;
+
+    @Getter
+    @Setter
+    private String mensagemConvite;
 
     @Inject
     public EventoController(EventoDataSource eventoDataSource) {
@@ -206,6 +211,7 @@ public class EventoController {
                                 .startDate(evento.dataInicio())
                                 .endDate(evento.dataFim())
                                 .description(evento.endereco())
+                                .dynamicProperty("mensagemConvite", evento.mensagemConvite())
                                 .build());
                     }
                 }
@@ -220,6 +226,7 @@ public class EventoController {
         this.dataInicio = null;
         this.dataFim = null;
         this.endereco = null;
+        this.mensagemConvite = "Você foi convidado para um evento. Seguem detalhes do evento.";
     }
 
     public void abrirEventoDialog(EventoResponse evento) {
@@ -229,6 +236,7 @@ public class EventoController {
         this.dataInicio = evento.dataInicio();
         this.dataFim = evento.dataFim();
         this.endereco = evento.endereco();
+        this.mensagemConvite = evento.mensagemConvite();
     }
 
     public void abrirExcluirEventoDialog(EventoResponse evento) {
@@ -237,6 +245,7 @@ public class EventoController {
         this.dataInicio = evento.dataInicio();
         this.dataFim = evento.dataFim();
         this.endereco = evento.endereco();
+        this.mensagemConvite = evento.mensagemConvite();
     }
 
     public void selecionarEvento(SelectEvent<?> selectEvent) {
@@ -249,6 +258,7 @@ public class EventoController {
         this.dataInicio = evento.getStartDate();
         this.dataFim = evento.getEndDate();
         this.endereco = evento.getDescription();
+        this.mensagemConvite = evento.getDynamicProperties().get("mensagemConvite").toString();
     }
 
     public void adicionarEvento() {
@@ -257,7 +267,7 @@ public class EventoController {
                 FacesContext.getCurrentInstance();
 
         try {
-            eventoController.criarEvento(new CriarEventoRequest(nome, dataInicio, dataFim, endereco));
+            eventoController.criarEvento(new CriarEventoRequest(nome, dataInicio, dataFim, endereco, mensagemConvite));
 
             context.addMessage(
                     null,
@@ -294,7 +304,7 @@ public class EventoController {
                 FacesContext.getCurrentInstance();
 
         try {
-            eventoController.atualizarEvento(id, new AtualizarEventoRequest(nome, dataInicio, dataFim, endereco));
+            eventoController.atualizarEvento(id, new AtualizarEventoRequest(nome, dataInicio, dataFim, endereco, mensagemConvite));
 
             context.addMessage(
                     null,
@@ -338,6 +348,7 @@ public class EventoController {
             this.dataInicio = null;
             this.dataFim = null;
             this.endereco = null;
+            this.mensagemConvite = "Você foi convidado para um evento. Seguem detalhes do evento.";
 
             context.addMessage(
                     null,
@@ -392,5 +403,17 @@ public class EventoController {
 
         context.getExternalContext()
                 .redirect(contextPath + "/convidados.xhtml?eventoId=" + this.id);
+    }
+
+    public String getDataInicioFormatada() {
+        return dataInicio == null ? null : DataUtil.getDataFormatada(this.dataInicio);
+    }
+
+    public String getHorarioInicioFormatado() {
+        return dataInicio == null ? null : DataUtil.getHorarioFormatado(this.dataInicio);
+    }
+
+    public String getHorarioFimFormatado() {
+        return dataFim == null ? null : DataUtil.getHorarioFormatado(this.dataFim);
     }
 }

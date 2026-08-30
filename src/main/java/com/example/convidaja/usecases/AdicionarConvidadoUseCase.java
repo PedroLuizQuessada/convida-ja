@@ -35,7 +35,15 @@ public class AdicionarConvidadoUseCase {
 
         if (adicionarConvidadoRequest.notificar()) {
             NotificarConvidadoUseCase notificarConvidadoUseCase = new NotificarConvidadoUseCase(conviteUrl, notificacaoGateway);
-            notificarConvidadoUseCase.executar(new NotificarConvidadoRequest(convidadoSalvo.getId(), convidadoSalvo.getEmail(), evento.getNome(), evento.getDataInicio(), evento.getDataFim(), evento.getEndereco()));
+            notificarConvidadoUseCase.executar(
+                    new NotificarConvidadoRequest(
+                            convidadoSalvo.getId(),
+                            convidadoSalvo.getEmail(),
+                            evento.getMensagemConvite(),
+                            evento.getNome(),
+                            evento.getDataInicio(),
+                            evento.getDataFim(),
+                            evento.getEndereco()));
         }
 
         return convidadoSalvo;

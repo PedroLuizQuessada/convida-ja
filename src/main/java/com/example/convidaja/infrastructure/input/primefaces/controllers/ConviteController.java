@@ -7,6 +7,7 @@ import com.example.convidaja.dtos.requests.ResponderConviteRequest;
 import com.example.convidaja.dtos.responses.ConvidadoResponse;
 import com.example.convidaja.dtos.responses.EventoResponse;
 import com.example.convidaja.exceptions.NaoEncontradoException;
+import com.example.convidaja.utils.DataUtil;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
@@ -17,6 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 @Slf4j
 @Named("conviteController")
@@ -31,7 +33,17 @@ public class ConviteController {
     private String convidadoEmail;
 
     @Getter
-    private String header;
+    private String mensagemConvite;
+
+    @Getter
+    private String nome;
+
+    private LocalDateTime dataInicio;
+
+    private LocalDateTime dataFim;
+
+    @Getter
+    private String endereco;
 
     @Getter
     private Boolean confirmacaoDesabilitada;
@@ -61,7 +73,11 @@ public class ConviteController {
                 this.convidadoEmail = convidadoEmail;
                 ConvidadoResponse convidado = conviteController.getConvidadoByIdAndEmail(this.convidadoId, this.convidadoEmail);
                 EventoResponse evento = conviteController.getEvento(convidado.evento());
-                this.header = String.format("Você foi convidado para %s que acontecerá das %s até às %s. O evento acontecerá em %s.", evento.nome(), evento.dataInicioFormatada(), evento.dataFimFormatada(), evento.endereco());
+                this.mensagemConvite = evento.mensagemConvite();
+                this.nome = evento.nome();
+                this.dataInicio = evento.dataInicio();
+                this.dataFim = evento.dataFim();
+                this.endereco = evento.endereco();
                 this.confirmacaoDesabilitada = false;
             }
             catch (NumberFormatException | NaoEncontradoException ex) {
@@ -99,6 +115,18 @@ public class ConviteController {
             context.getExternalContext()
                     .redirect(contextPath + "/login.xhtml?naoEncontrado");
         }
+    }
+
+    public String getDataInicioFormatada() {
+        return dataInicio == null ? null : DataUtil.getDataFormatada(this.dataInicio);
+    }
+
+    public String getHorarioInicioFormatado() {
+        return dataInicio == null ? null : DataUtil.getHorarioFormatado(this.dataInicio);
+    }
+
+    public String getHorarioFimFormatado() {
+        return dataFim == null ? null : DataUtil.getHorarioFormatado(this.dataFim);
     }
 
 }

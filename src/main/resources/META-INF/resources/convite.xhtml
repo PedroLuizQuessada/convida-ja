@@ -146,9 +146,42 @@
 
         <div class="login-brand">
 
-            <h1>
-                #{conviteController.header}
-            </h1>
+            <p>#{conviteController.mensagemConvite}</p>
+
+            <table style="border-collapse: collapse; width: 100%; max-width: 600px;">
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                        Evento
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        #{conviteController.nome}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                        Data
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        #{conviteController.dataInicioFormatada}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                        Horário
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        #{conviteController.horarioInicioFormatado} às #{conviteController.horarioFimFormatado}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                        Endereço
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        #{conviteController.endereco}
+                    </td>
+                </tr>
+            </table>
 
         </div>
 
