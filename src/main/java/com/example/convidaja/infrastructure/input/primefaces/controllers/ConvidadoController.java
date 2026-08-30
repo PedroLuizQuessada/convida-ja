@@ -338,6 +338,9 @@ public class ConvidadoController {
         try {
             convidadoController.removerConvidado(new RemoverConvidadoRequest(id, notificarRemocao));
 
+            this.id = null;
+            this.notificarRemocao = null;
+
             context.addMessage(
                     null,
                     new FacesMessage(
@@ -349,6 +352,14 @@ public class ConvidadoController {
 
             PrimeFaces.current().executeScript(
                     "PF('tabelaConvidados').getPaginator().setPage(0);"
+            );
+
+            PrimeFaces.current().executeScript(
+                    "PF('convidadoDialog').hide();"
+            );
+
+            PrimeFaces.current().executeScript(
+                    "PF('removerConvidadoDialog').hide();"
             );
         }
         catch (NaoEncontradoException e) {

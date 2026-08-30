@@ -335,6 +335,14 @@
                             update=":convidadoDialog :form:tabelaConvidados :growl"
                             styleClass="creation-button"/>
 
+                    <p:commandButton
+                            value="Remover convidado"
+                            icon="pi pi-trash"
+                            rendered="#{convidadoController.dialogHeader == 'Editar convidado'}"
+                            update=":convidadoDialog :removerConvidadoDialog :form:tabelaConvidados :growl"
+                            oncomplete="PF('removerConvidadoDialog').show();"
+                            styleClass="ui-button-danger creation-button"/>
+
                 </div>
 
             </h:form>
@@ -374,7 +382,7 @@
                             icon="pi pi-trash"
                             action="#{convidadoController.excluirConvidado}"
                             update=":removerConvidadoDialog :form:tabelaConvidados :growl"
-                            styleClass="creation-button"/>
+                            styleClass="ui-button-danger"/>
 
                 </div>
 
