@@ -13,7 +13,46 @@ import com.example.convidaja.utils.DataUtil;
 
 public class ResponderConviteUseCase {
     private static final String ASSUNTO_NOTIFICACAO = "O convite para %s foi %s.";
-    private static final String MENSAGEM_NOTIFICACAO = "Você %s o convite para o evento %s que acontecerá no dia %s das %s às %s. Favor não responder este e-mail.";
+    private static final String MENSAGEM_NOTIFICACAO = """
+        <p>Você %s o convite para o evento %s. Seguem detalhes do evento.</p>
+
+        <table style="border-collapse: collapse; width: 100%%; max-width: 600px;">
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                    Evento
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    %s
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                    Data
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    %s
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                    Horário
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    %s às %s
+                </td>
+            </tr>
+            <tr>
+                <td style="border: 1px solid #ddd; padding: 8px; font-weight: bold;">
+                    Endereço
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    %s
+                </td>
+            </tr>
+        </table>
+
+        <p>Favor não responder este e-mail.</p>
+        """;
     private final ConvidadoGateway convidadoGateway;
     private final EventoGateway eventoGateway;
     private final NotificacaoGateway notificacaoGateway;
@@ -39,9 +78,11 @@ public class ResponderConviteUseCase {
         String mensagem = String.format(MENSAGEM_NOTIFICACAO,
                 responderConviteRequest.confirmado() ? "aceitou" : "recusou",
                 evento.getNome(),
+                evento.getNome(),
                 DataUtil.getDataFormatada(evento.getDataInicio()),
                 DataUtil.getHorarioFormatado(evento.getDataInicio()),
-                DataUtil.getHorarioFormatado(evento.getDataFim()));
+                DataUtil.getHorarioFormatado(evento.getDataFim()),
+                evento.getEndereco());
 
         Notificacao notificacao = NotificacaoMapper.toEntidade(convidado.getEmail(), assunto, mensagem);
         notificacaoGateway.enviarNotificacao(NotificacaoMapper.toDto(notificacao));
