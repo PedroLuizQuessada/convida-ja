@@ -56,7 +56,7 @@
            CONTAINER
            ============================================================ */
 
-        .login-container {
+        .convite-container {
             width: 100%;
             max-width: 420px;
             padding: 20px;
@@ -67,19 +67,19 @@
            LOGO / TÍTULO
            ============================================================ */
 
-        .login-brand {
+        .convite-brand {
             text-align: center;
             margin-bottom: 25px;
         }
 
-        .login-brand h1 {
+        .convite-brand h1 {
             margin: 0;
             font-size: 36px;
             font-weight: 700;
             letter-spacing: -1px;
         }
 
-        .login-brand p {
+        .convite-brand p {
             margin: 8px 0 0;
             color: #6b7280;
             font-size: 15px;
@@ -90,7 +90,7 @@
            CARD
            ============================================================ */
 
-        .login-card {
+        .convite-card {
             background: #ffffff;
             border-radius: 12px;
 
@@ -118,15 +118,15 @@
 
         @media (max-width: 480px) {
 
-            .login-container {
+            .convite-container {
                 padding: 15px;
             }
 
-            .login-card {
+            .convite-card {
                 padding: 25px 20px;
             }
 
-            .login-brand h1 {
+            .convite-brand h1 {
                 font-size: 30px;
             }
         }
@@ -141,10 +141,10 @@
     <ui:include src="/templates/mensagens.xhtml"/>
 
 
-    <div class="login-container">
+    <div class="convite-container">
 
 
-        <div class="login-brand">
+        <div class="convite-brand">
 
             <p>#{conviteController.mensagemConvite}</p>
 
@@ -186,7 +186,7 @@
         </div>
 
 
-        <div class="login-card">
+        <div class="convite-card">
 
             <h:form id="recuperarSenhaForm">
 
