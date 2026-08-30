@@ -288,20 +288,21 @@
                     </div>
 
 
+                    <div class="creation-field">
+
+                        <p:outputLabel
+                                for="confirmado"
+                                value="Confirmado"/>
+
+                        <p:selectBooleanCheckbox
+                                id="confirmado"
+                                value="#{convidadoController.confirmado}"/>
+
+                    </div>
+
+
                     <h:panelGroup
                             rendered="#{convidadoController.dialogHeader == 'Adicionar convidado'}">
-
-                        <div class="creation-field">
-
-                            <p:outputLabel
-                                    for="confirmado"
-                                    value="Confirmado"/>
-
-                            <p:selectBooleanCheckbox
-                                    id="confirmado"
-                                    value="#{convidadoController.confirmado}"/>
-
-                        </div>
 
 
                         <div class="creation-field">

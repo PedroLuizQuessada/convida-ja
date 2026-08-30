@@ -31,6 +31,11 @@ public class AtualizarConvidadoUseCase {
             mensagemErro = mensagemErro + " " + e.getMessage();
         }
 
+        if (atualizarConvidadoRequest.confirmado())
+            convidado.aceitarConvite();
+        else
+            convidado.recusarConvite();
+
         if (!mensagemErro.isEmpty())
             throw new BadArgumentException(mensagemErro);
 

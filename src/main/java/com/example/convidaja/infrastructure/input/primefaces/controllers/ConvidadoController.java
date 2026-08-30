@@ -292,7 +292,7 @@ public class ConvidadoController {
                 FacesContext.getCurrentInstance();
 
         try {
-            convidadoController.atualizarConvidado(id, new AtualizarConvidadoRequest(nome, email));
+            convidadoController.atualizarConvidado(id, new AtualizarConvidadoRequest(nome, email, confirmado));
 
             context.addMessage(
                     null,
