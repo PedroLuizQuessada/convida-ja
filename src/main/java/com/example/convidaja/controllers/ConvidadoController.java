@@ -19,6 +19,8 @@ import com.example.convidaja.mappers.ConvidadoMapper;
 import com.example.convidaja.mappers.EventoMapper;
 import com.example.convidaja.usecases.*;
 
+import java.io.ByteArrayInputStream;
+
 public class ConvidadoController {
 
     private final ConvidadoDataSource convidadoDataSource;
@@ -40,6 +42,28 @@ public class ConvidadoController {
         Evento evento = useCase.executar(eventoId);
 
         return EventoMapper.toResponse(evento);
+    }
+
+    public String getArquivoConvidadosExtensao() {
+        ArquivoConvidadosGateway arquivoConvidadosGateway = new ArquivoConvidadosGateway(arquivoConvidadosDataSource);
+
+        return arquivoConvidadosGateway.getArquivoConvidadosExtensao();
+    }
+
+    public String getArquivoConvidadosFormato() {
+        ArquivoConvidadosGateway arquivoConvidadosGateway = new ArquivoConvidadosGateway(arquivoConvidadosDataSource);
+
+        return arquivoConvidadosGateway.getArquivoConvidadosFormato();
+    }
+
+    public ArquivoDto adicionarConvidados(String conviteUrl, Long evento, ByteArrayInputStream file) {
+        ArquivoConvidadosGateway arquivoConvidadosGateway = new ArquivoConvidadosGateway(arquivoConvidadosDataSource);
+        ConvidadoGateway convidadoGateway = new ConvidadoGateway(convidadoDataSource);
+        EventoGateway eventoGateway = new EventoGateway(eventoDataSource);
+        NotificacaoGateway notificacaoGateway = new NotificacaoGateway(notificacaoDataSource);
+
+        AdicionarConvidadosUseCase useCase = new AdicionarConvidadosUseCase(conviteUrl, arquivoConvidadosGateway, convidadoGateway, eventoGateway, notificacaoGateway);
+        return useCase.executar(evento, file);
     }
 
     public ConvidadoResponse adicionarConvidado(String conviteUrl, AdicionarConvidadoRequest adicionarConvidadoRequest) {

@@ -23,9 +23,11 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.primefaces.PrimeFaces;
+import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortMeta;
+import org.primefaces.model.file.UploadedFile;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Profile;
 
@@ -59,6 +61,15 @@ public class ConvidadoController {
     private String eventoEndereco;
 
     private String eventoMensagemConvite;
+
+    @Getter
+    private String arquivoConvidadosExtensao;
+
+    @Getter
+    private String arquivoConvidadosFormato;
+
+    @Getter
+    private ArquivoDto arquivoConvidadosInvalidos;
 
     @Setter
     @Getter
@@ -124,6 +135,8 @@ public class ConvidadoController {
                 this.eventoDataFim = evento.dataFim();
                 this.eventoEndereco = evento.endereco();
                 this.eventoMensagemConvite = evento.mensagemConvite();
+                this.arquivoConvidadosExtensao = this.convidadoController.getArquivoConvidadosExtensao();
+                this.arquivoConvidadosFormato = this.convidadoController.getArquivoConvidadosFormato();
             }
             catch (NumberFormatException | NaoEncontradoException ex) {
                 String contextPath =
@@ -252,6 +265,51 @@ public class ConvidadoController {
                             e.getMessage()
                     )
             );
+        }
+    }
+
+    public void adicionarConvidados(FileUploadEvent event) throws IOException {
+
+        FacesContext context =
+                FacesContext.getCurrentInstance();
+
+        try {
+            UploadedFile file = event.getFile();
+            byte[] bytes = file.getContent();
+            ByteArrayInputStream inputStream = new ByteArrayInputStream(bytes);
+            this.arquivoConvidadosInvalidos = convidadoController.adicionarConvidados(conviteUrl, eventoId, inputStream);
+
+            if (this.arquivoConvidadosInvalidos == null) {
+                context.addMessage(
+                        null,
+                        new FacesMessage(
+                                FacesMessage.SEVERITY_INFO,
+                                "Sucesso",
+                                "Convidados adicionados com sucesso."
+                        )
+                );
+            }
+            else {
+                context.addMessage(
+                        null,
+                        new FacesMessage(
+                                FacesMessage.SEVERITY_WARN,
+                                "Atenção",
+                                "Alguns convidados não foram adicionados. Baixe o arquivo de convidados inválidos para mais detalhes."
+                        )
+                );
+            }
+
+            PrimeFaces.current().executeScript(
+                    "PF('tabelaConvidados').getPaginator().setPage(0);"
+            );
+        }
+        catch (NaoEncontradoException e) {
+            String contextPath =
+                    context.getExternalContext().getRequestContextPath();
+
+            context.getExternalContext()
+                    .redirect(contextPath + "/eventos.xhtml?naoEncontrado");
         }
     }
 
@@ -387,9 +445,25 @@ public class ConvidadoController {
         }
     }
 
-    public void baixarArquivo() throws IOException {
+    public void baixarArquivoConvidados() throws IOException {
 
         ArquivoDto arquivoDto = convidadoController.gerarArquivoConvidados(this.eventoId);
+        downloadArquivo(arquivoDto, this.eventoNome);
+    }
+
+    public void baixarArquivoConvidadosInvalidos() throws IOException {
+        downloadArquivo(this.arquivoConvidadosInvalidos, this.eventoNome + "-inválidos");
+    }
+
+    public String getArquivoConvidadosExtensaoFormatada() {
+        return this.arquivoConvidadosExtensao.replace(".", "");
+    }
+
+    private Long getEventoId() {
+        return eventoId;
+    }
+
+    private void downloadArquivo(ArquivoDto arquivoDto, String nomeArquivo) throws IOException {
         ByteArrayInputStream arquivo = arquivoDto.file();
 
         byte[] bytes = arquivo.readAllBytes();
@@ -405,7 +479,7 @@ public class ConvidadoController {
 
         externalContext.setResponseHeader(
                 "Content-Disposition",
-                String.format("attachment; filename=\"convidados-%s%s\"", this.eventoNome, arquivoDto.extensao())
+                String.format("attachment; filename=\"convidados-%s%s\"", nomeArquivo, arquivoDto.extensao())
         );
 
         externalContext.setResponseContentLength(bytes.length);
@@ -416,7 +490,4 @@ public class ConvidadoController {
         context.responseComplete();
     }
 
-    private Long getEventoId() {
-        return eventoId;
-    }
 }

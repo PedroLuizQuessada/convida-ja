@@ -92,9 +92,15 @@
                             oncomplete="PF('convidadoDialog').show();"/>
 
                     <p:commandButton
-                            value="Baixar Excel"
+                            value="Adicionar convidados"
+                            icon="pi pi-upload"
+                            oncomplete="PF('adicionarConvidadosDialog').show();"
+                            style="margin-left: 5px;"/>
+
+                    <p:commandButton
+                            value="Baixar arquivo convidados"
                             icon="pi pi-download"
-                            action="#{convidadoController.baixarArquivo}"
+                            action="#{convidadoController.baixarArquivoConvidados}"
                             ajax="false"
                             style="margin-left: 5px;"/>
 
@@ -361,6 +367,84 @@
             </h:form>
 
         </p:dialog>
+
+
+        <p:dialog
+                id="adicionarConvidadosDialog"
+                widgetVar="adicionarConvidadosDialog"
+                header="Adicionar convidados via arquivo"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="100%">
+
+            <h:form id="adicionarConvidadosForm">
+
+                <div class="creation-content">
+
+                    <div class="creation-field">
+
+                        <p:fileUpload
+                                mode="advanced"
+                                listener="#{convidadoController.adicionarConvidados}"
+                                auto="true"
+                                accept="#{convidadoController.arquivoConvidadosExtensao}"
+                                allowTypes="/(\.|\/)(#{convidadoController.arquivoConvidadosExtensaoFormatada})$/"
+                                label="Selecionar arquivo"
+                                uploadLabel="Enviar"
+                                cancelLabel="Cancelar"
+                                update=":form:tabelaConvidados :adicionarConvidadosForm:baixarConvidadosInvalidosContainer :growl"/>
+
+                    </div>
+
+
+                    <p:outputPanel style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+                    <p:commandButton
+                            value="Prévia do arquivo com convidados"
+                            icon="pi pi-eye"
+                            oncomplete="PF('arquivoConvidadosDialog').show();"
+                            styleClass="creation-button"/>
+
+                    <p:outputPanel id="baixarConvidadosInvalidosContainer">
+                        <p:commandButton
+                                value="Baixar arquivo de convidados inválidos"
+                                icon="pi pi-download"
+                                rendered="#{convidadoController.arquivoConvidadosInvalidos != null}"
+                                action="#{convidadoController.baixarArquivoConvidadosInvalidos}"
+                                ajax="false"
+                                styleClass="creation-button"/>
+                    </p:outputPanel>
+                    </p:outputPanel>
+
+                </div>
+
+            </h:form>
+
+        </p:dialog>
+
+
+
+        <p:dialog
+                id="arquivoConvidadosDialog"
+                widgetVar="arquivoConvidadosDialog"
+                header="O arquivo com convidados deve serguir esse padrão"
+                modal="true"
+                closable="true"
+                draggable="false"
+                resizable="false"
+                width="600">
+
+            <h:form id="arquivoConvidadosForm">
+
+                <h:outputText
+                        value="#{convidadoController.arquivoConvidadosFormato}"
+                        escape="false"/>
+
+            </h:form>
+
+        </p:dialog>
+
 
 
         <p:dialog
